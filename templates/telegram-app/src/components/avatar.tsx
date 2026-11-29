@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /** A round avatar with initials on a hue-based gradient, plus an optional online dot. */
-export function Avatar({ name, hue, size = 52, online, className }: { name: string; hue: number; size?: number; online?: boolean; className?: string }) {
+export function Avatar({ name, hue, size = 48, online, className }: { name: string; hue: number; size?: number; online?: boolean; className?: string }) {
   const initials = name
     .split(" ")
     .map((w) => w[0])
@@ -19,7 +19,7 @@ export function Avatar({ name, hue, size = 52, online, className }: { name: stri
       }}
     >
       {initials}
-      {online && <span className="absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-background bg-ok" />}
+      {online && <span className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-background bg-success" />}
     </span>
   );
 }

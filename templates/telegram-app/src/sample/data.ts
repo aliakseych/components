@@ -32,6 +32,10 @@ export type Chat = {
   status: string;
   members?: Record<string, { name: string; hue: number }>;
   bio?: string;
+  /** Channel: members read, only admins post. */
+  readOnly?: boolean;
+  /** Hues standing in for shared photos. */
+  media?: number[];
   username?: string;
   phone?: string;
   messages: Message[];
@@ -57,6 +61,7 @@ export const chats: Chat[] = [
     username: "@mia",
     phone: "+1 555 010 0142",
     bio: "Climbing, coffee and bad puns.",
+    media: [200, 20, 310, 120, 60, 250],
     messages: [
       { id: "m1", from: "mia", kind: "text", text: "Are we still on for Saturday?", time: "09:12", day: "Today" },
       { id: "m2", from: "me", kind: "text", text: "Yes! I booked the wall for 10:00.", time: "09:14", read: true, reactions: [{ emoji: "🔥", count: 1 }] },
@@ -75,7 +80,8 @@ export const chats: Chat[] = [
     folders: ["personal"],
     pinned: true,
     unread: 3,
-    status: "5 members, 2 online",
+    status: "4 members",
+    media: [150, 90, 340],
     members: { sam: { name: "Sam Okafor", hue: 30 }, ivy: { name: "Ivy Chen", hue: 280 }, leo: { name: "Leo Novak", hue: 190 } },
     messages: [
       { id: "g0", from: "me", kind: "service", text: "You created the group", time: "Mon", day: "Monday" },
@@ -93,7 +99,7 @@ export const chats: Chat[] = [
     group: true,
     folders: ["work"],
     unread: 12,
-    status: "8 members",
+    status: "3 members",
     members: { noa: { name: "Noa Berg", hue: 15 }, kai: { name: "Kai Mori", hue: 120 } },
     messages: [
       { id: "d1", from: "noa", kind: "text", text: "Updated the onboarding flow in the file.", time: "11:02", day: "Today" },
@@ -117,6 +123,7 @@ export const chats: Chat[] = [
     hue: 200,
     folders: [],
     muted: true,
+    readOnly: true,
     unread: 24,
     status: "12,480 subscribers",
     messages: [{ id: "n1", from: "news", kind: "text", text: "Morning brief: markets open flat, rain expected after noon.", time: "07:30", day: "Today" }],
@@ -131,6 +138,18 @@ export const chats: Chat[] = [
     username: "@dana",
     phone: "+1 555 010 0113",
     messages: [{ id: "a1", from: "me", kind: "text", text: "Thanks for lending me the book!", time: "Mon", day: "Monday", read: true }],
+  },
+  {
+    id: "priya",
+    title: "Priya Nair",
+    hue: 300,
+    folders: ["personal"],
+    unread: 0,
+    status: "online",
+    online: true,
+    username: "@priya",
+    phone: "+1 555 010 0188",
+    messages: [],
   },
   {
     id: "owen",
@@ -148,10 +167,9 @@ export const chats: Chat[] = [
 /** Last-message preview text for the chat list. */
 export function preview(chat: Chat): string {
   const m = chat.messages[chat.messages.length - 1];
-  if (!m) return "";
+  if (!m) return "No messages yet";
   if (m.kind === "voice") return "Voice message";
   if (m.kind === "photo") return "Photo";
   return m.text ?? "";
 }
 
-export const sharedMedia = [200, 20, 310, 120, 60, 250, 340, 170, 90];

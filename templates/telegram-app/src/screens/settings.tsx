@@ -1,48 +1,68 @@
-import { BellIcon, DatabaseIcon, GlobeIcon, LockIcon, MessageCircleIcon, MoonIcon, PaletteIcon } from "lucide-react";
+import { Bell, BellOff, Moon, Sun } from "lucide-react";
+import { useState } from "react";
 import { Avatar } from "@/components/avatar";
-import { TabBar } from "@/components/tab-bar";
+import { EmptyState } from "@/components/kit/empty-state";
+import { List } from "@/components/kit/list-row";
+import { PageHeader } from "@/components/kit/page-header";
+import { Section } from "@/components/kit/section";
+import { Button } from "@/components/kit/tactile-button";
+import { toggleMute, useChats } from "@/lib/store";
 import { config } from "@/template.config";
-
-const groups = [
-  [
-    { Icon: BellIcon, label: "Notifications and sounds", tone: 25 },
-    { Icon: LockIcon, label: "Privacy and security", tone: 260 },
-    { Icon: DatabaseIcon, label: "Data and storage", tone: 150 },
-  ],
-  [
-    { Icon: PaletteIcon, label: "Appearance", tone: 330 },
-    { Icon: MoonIcon, label: "Night mode", tone: 280 },
-    { Icon: MessageCircleIcon, label: "Chat folders", tone: 215 },
-    { Icon: GlobeIcon, label: "Language", tone: 60 },
-  ],
-];
 
 export function Settings() {
   const { me } = config;
+  const muted = useChats().filter((c) => c.muted);
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const setTheme = (next: boolean) => {
+    document.documentElement.classList.toggle("dark", next);
+    setDark(next);
+  };
+
   return (
-    <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto bg-muted">
-        <header className="flex flex-col items-center bg-background px-4 pt-8 pb-5">
-          <Avatar hue={me.hue} name={me.name} size={88} />
-          <h1 className="mt-3 font-semibold text-xl">{me.name}</h1>
-          <p className="text-muted-foreground text-sm">{me.phone} · {me.handle}</p>
-        </header>
-        {groups.map((g, i) => (
-          <ul className="mt-2 divide-y bg-background pl-4" key={i}>
-            {g.map(({ Icon, label, tone }) => (
-              <li key={label}>
-                <button className="flex w-full items-center gap-4 py-2.5 pr-4 text-left" type="button">
-                  <span className="flex size-8 items-center justify-center rounded-lg text-white" style={{ backgroundColor: `oklch(0.65 0.15 ${tone})` }}>
-                    <Icon className="size-[18px]" />
-                  </span>
-                  {label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ))}
+    <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 py-6">
+      <PageHeader title="Settings" description="Your account, appearance and muted chats." />
+      <div className="flex items-center gap-4">
+        <Avatar hue={me.hue} name={me.name} size={56} />
+        <p className="text-base font-semibold">{me.name}</p>
       </div>
-      <TabBar unread={0} />
+      <List
+        items={[
+          { id: "phone", title: me.phone, meta: "Phone" },
+          { id: "handle", title: me.handle, meta: "Username" },
+        ]}
+      />
+      <Section title="Appearance">
+        <div className="flex gap-2" role="group" aria-label="Theme">
+          <Button variant={dark ? "ghost" : "secondary"} aria-pressed={!dark} onClick={() => setTheme(false)}>
+            <Sun />
+            Light
+          </Button>
+          <Button variant={dark ? "secondary" : "ghost"} aria-pressed={dark} onClick={() => setTheme(true)}>
+            <Moon />
+            Dark
+          </Button>
+        </div>
+      </Section>
+      <Section title="Muted chats" description={`${muted.length} muted.`}>
+        {muted.length > 0 ? (
+          <List
+            items={muted.map((c) => ({
+              id: c.id,
+              title: c.title,
+              meta: c.unread > 0 ? `${c.unread} unread` : "No unread messages",
+              icon: BellOff,
+              trailing: (
+                <Button size="sm" variant="secondary" aria-label={`Unmute ${c.title}`} onClick={() => toggleMute(c.id)}>
+                  <Bell />
+                  Unmute
+                </Button>
+              ),
+            }))}
+          />
+        ) : (
+          <EmptyState icons={[BellOff]} title="No muted chats" description="Chats you mute appear here." />
+        )}
+      </Section>
     </div>
   );
 }

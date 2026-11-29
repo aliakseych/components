@@ -1,9 +1,16 @@
-import { ArrowLeftIcon, CheckCheckIcon, CheckIcon, MicIcon, MoreVerticalIcon, PaperclipIcon, PlayIcon, SendIcon, SmileIcon } from "lucide-react";
+import { ArrowLeft, CheckCheck, Check, Image as ImageIcon, MessageCircle, Play, Reply, Send, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/avatar";
+import { EmptyState } from "@/components/kit/empty-state";
+import { ErrorState } from "@/components/kit/error-state";
+import { LoadingState } from "@/components/kit/loading-state";
+import { Button } from "@/components/kit/tactile-button";
+import { Input } from "@/components/ui/input";
 import { useRouter } from "@/lib/router";
+import { useScreenState } from "@/lib/screen-state";
+import { markRead, react, sendMessage, useChat } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { type Chat, chats, type Message } from "@/sample/data";
+import type { Chat, Message } from "@/sample/data";
 
 const quickReactions = ["👍", "❤️", "🔥", "😂"];
 const bars = [4, 9, 6, 12, 8, 14, 7, 10, 5, 13, 9, 6, 11, 4, 8, 12, 6, 9];
@@ -14,172 +21,227 @@ function senderOf(chat: Chat, from: string) {
 
 function Meta({ m }: { m: Message }) {
   return (
-    <span className="float-right mt-1.5 ml-3 inline-flex items-center gap-0.5 text-[11px] opacity-70">
+    <span className="float-right mt-1.5 ml-3 inline-flex items-center gap-0.5 text-xs opacity-70">
       {m.time}
-      {m.from === "me" && (m.read ? <CheckCheckIcon className="size-3.5 text-accent" /> : <CheckIcon className="size-3.5" />)}
+      {m.from === "me" ? m.read ? <CheckCheck className="size-4" aria-label="Read" /> : <Check className="size-4" aria-label="Sent" /> : null}
     </span>
   );
 }
 
-function Bubble({ chat, m, onReact, quoted }: { chat: Chat; m: Message; onReact: (emoji: string) => void; quoted?: Message }) {
+function Bubble({ chat, m, quoted, selected, onSelect }: { chat: Chat; m: Message; quoted?: Message; selected: boolean; onSelect: () => void }) {
   const mine = m.from === "me";
-  const name = chat.group && !mine ? chat.members?.[m.from] : undefined;
+  const author = chat.group && !mine ? chat.members?.[m.from] : undefined;
   let body: ReactNode = (
-    <p className="whitespace-pre-wrap break-words">
+    <p className="break-words whitespace-pre-wrap">
       {m.text}
       <Meta m={m} />
     </p>
   );
   if (m.kind === "voice") {
     body = (
-      <div className="flex min-w-48 items-center gap-2.5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          <PlayIcon className="size-5 fill-current" />
+      <div className="flex min-w-48 items-center gap-3">
+        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full", mine ? "bg-bubble-out-foreground text-bubble-out" : "bg-brand text-brand-foreground")}>
+          <Play className="size-4 fill-current" aria-hidden />
         </span>
         <span className="flex flex-1 flex-col gap-1">
-          <span className="flex h-4 items-center gap-0.5">
+          <span className="flex h-4 items-center gap-0.5" aria-hidden>
             {bars.map((h, i) => (
-              <span className="w-0.5 rounded-full bg-accent/60" key={i} style={{ height: h }} />
+              <span className="w-0.5 rounded-full bg-current opacity-50" key={i} style={{ height: h }} />
             ))}
           </span>
-          <span className="text-[11px] opacity-70">0:{String(m.seconds).padStart(2, "0")}</span>
+          <span className="text-xs opacity-70 tabular-nums">Voice message, 0:{String(m.seconds).padStart(2, "0")}</span>
         </span>
-        <span className="self-end"><Meta m={m} /></span>
+        <Meta m={m} />
       </div>
     );
   } else if (m.kind === "photo") {
+    // No image assets ship with the template: a tile in the chat's hue stands in for the photo.
     body = (
-      <div className="relative -mx-2.5 -my-1.5 h-44 w-60 overflow-hidden rounded-xl" style={{ backgroundImage: "linear-gradient(135deg, oklch(0.8 0.1 60), oklch(0.62 0.15 330))" }}>
-        <span className="absolute right-2 bottom-2 rounded-full bg-black/40 px-2 text-[11px] text-white leading-5">{m.time}</span>
+      <div
+        className="relative -mx-2.5 -my-1.5 flex h-40 w-56 items-center justify-center overflow-hidden rounded-xl text-white"
+        style={{ backgroundImage: `linear-gradient(135deg, oklch(0.78 0.1 ${chat.hue}), oklch(0.6 0.15 ${chat.hue + 60}))` }}
+      >
+        <ImageIcon className="size-4" aria-label="Photo" />
+        <span className="absolute right-2 bottom-2 rounded-full bg-foreground/50 px-2 text-xs leading-5 tabular-nums">{m.time}</span>
       </div>
     );
   }
   return (
-    <div className={cn("flex", mine ? "justify-end" : "justify-start", m.reactions && "mb-0.5")}>
-      <div className={cn("max-w-[80%] rounded-2xl px-2.5 py-1.5 text-[15px] leading-snug shadow-sm", mine ? "rounded-br-md bg-out text-out-foreground" : "rounded-bl-md bg-in")}>
-        {name && <p className="font-medium text-[13px]" style={{ color: `oklch(0.6 0.16 ${chat.members?.[m.from]?.hue})` }}>{name.name}</p>}
-        {quoted && (
-          <div className="mb-1 rounded-md border-accent border-l-2 bg-accent/10 py-0.5 pr-2 pl-2 text-[13px]">
-            <p className="font-medium text-accent">{senderOf(chat, quoted.from)}</p>
-            <p className="line-clamp-1 opacity-80">{quoted.text ?? (quoted.kind === "voice" ? "Voice message" : "Photo")}</p>
-          </div>
-        )}
-        {body}
-        <span className="clear-both block" />
-        {m.reactions && (
-          <div className="mt-1 flex flex-wrap gap-1">
-            {m.reactions.map((r) => (
-              <button
-                aria-pressed={!!r.mine}
-                className={cn("flex items-center gap-1 rounded-full px-2 py-0.5 text-xs", r.mine ? "bg-accent text-accent-foreground" : "bg-accent/15 text-foreground")}
-                key={r.emoji}
-                onClick={() => onReact(r.emoji)}
-                type="button"
-              >
-                {r.emoji} {r.count}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+    <button
+      type="button"
+      aria-pressed={selected}
+      aria-label={`Message from ${senderOf(chat, m.from)}`}
+      onClick={onSelect}
+      className={cn(
+        "block max-w-[80%] rounded-2xl px-3 py-2 text-left text-sm leading-snug shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        mine ? "rounded-br-sm bg-bubble-out text-bubble-out-foreground" : "rounded-bl-sm border bg-bubble-in text-bubble-in-foreground",
+        selected && "ring-2 ring-ring",
+      )}
+    >
+      {author ? <span className="block text-xs font-medium text-brand">{author.name}</span> : null}
+      {quoted ? (
+        <span className="mb-1 block rounded-sm border-l-2 border-current bg-foreground/10 py-0.5 pr-2 pl-2 text-xs">
+          <span className="block font-medium">{senderOf(chat, quoted.from)}</span>
+          <span className="line-clamp-1 opacity-80">{quoted.text ?? (quoted.kind === "voice" ? "Voice message" : "Photo")}</span>
+        </span>
+      ) : null}
+      {body}
+      <span className="clear-both block" />
+    </button>
+  );
+}
+
+function Reactions({ chat, m }: { chat: Chat; m: Message }) {
+  if (!m.reactions?.length) return null;
+  return (
+    <div className={cn("mt-1 flex flex-wrap gap-1", m.from === "me" && "justify-end")}>
+      {m.reactions.map((r) => (
+        <button
+          key={r.emoji}
+          type="button"
+          aria-pressed={!!r.mine}
+          onClick={() => react(chat.id, m.id, r.emoji)}
+          className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs tabular-nums transition-colors duration-fast ease-out", r.mine ? "border-brand bg-brand text-brand-foreground" : "bg-card text-foreground hover:bg-muted")}
+        >
+          <span aria-hidden>{r.emoji}</span>
+          {r.count}
+        </button>
+      ))}
     </div>
   );
 }
 
 export function ChatScreen({ id }: { id: string }) {
-  const { back, go } = useRouter();
-  const chat = chats.find((c) => c.id === id);
-  const [messages, setMessages] = useState<Message[]>(chat?.messages ?? []);
+  const { back, go, path } = useRouter();
+  const status = useScreenState();
+  const chat = useChat(id);
   const [draft, setDraft] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
   const [replyTo, setReplyTo] = useState<Message | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const count = chat?.messages.length ?? 0;
 
   useEffect(() => {
+    markRead(id);
+  }, [id]);
+  useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
-  }, [messages.length]);
-  if (!chat) return <p className="p-6 text-muted-foreground">Chat not found.</p>;
+  }, [count, status]);
 
-  const react = (mid: string, emoji: string) =>
-    setMessages((all) =>
-      all.map((m) => {
-        if (m.id !== mid) return m;
-        const list = m.reactions ?? [];
-        const hit = list.find((r) => r.emoji === emoji);
-        if (!hit) return { ...m, reactions: [...list, { emoji, count: 1, mine: true }] };
-        const next = hit.mine ? { ...hit, count: hit.count - 1, mine: false } : { ...hit, count: hit.count + 1, mine: true };
-        return { ...m, reactions: list.map((r) => (r === hit ? next : r)).filter((r) => r.count > 0) };
-      }),
+  const header = (
+    <header className="flex h-14 shrink-0 items-center gap-1 border-b bg-background px-2">
+      <Button variant="ghost" size="icon" aria-label="Back to chats" onClick={back}>
+        <ArrowLeft />
+      </Button>
+      {chat ? (
+        <a href={`/chats/${chat.id}/info`} className="flex min-w-0 flex-1 items-center gap-3 rounded-md px-1 py-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <Avatar hue={chat.hue} name={chat.title} size={36} />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-medium">{chat.title}</span>
+            <span className={cn("block truncate text-xs", chat.online ? "text-brand" : "text-muted-foreground")}>{chat.status}</span>
+          </span>
+        </a>
+      ) : null}
+    </header>
+  );
+
+  if (!chat)
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        {header}
+        <EmptyState icons={[MessageCircle]} title="Chat not found" description="This chat was deleted or the link is wrong." action={<Button variant="secondary" onClick={() => go("/")}>Show all chats</Button>} />
+      </div>
     );
 
   const send = () => {
     const text = draft.trim();
     if (!text) return;
-    setMessages((all) => [...all, { id: `s${all.length}`, from: "me", kind: "text", text, time: "now", replyTo: replyTo?.id }]);
+    sendMessage(chat.id, text, replyTo?.id);
     setDraft("");
     setReplyTo(null);
+    setSelected(null);
   };
+  const picked = chat.messages.find((m) => m.id === selected);
 
-  return (
-    <div className="flex h-full flex-col">
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b bg-header pr-2 pl-1">
-        <button aria-label="Back" className="rounded-full p-2.5 text-accent" onClick={back} type="button">
-          <ArrowLeftIcon className="size-5" />
-        </button>
-        <button className="flex min-w-0 flex-1 items-center gap-2.5 text-left" onClick={() => go(`/chats/${chat.id}/info`)} type="button">
-          <Avatar hue={chat.hue} name={chat.title} size={38} />
-          <span className="min-w-0">
-            <span className="block truncate font-medium leading-tight">{chat.title}</span>
-            <span className={cn("block truncate text-xs", chat.online ? "text-accent" : "text-muted-foreground")}>{chat.status}</span>
-          </span>
-        </button>
-        <button aria-label="More" className="rounded-full p-2.5 text-muted-foreground" type="button">
-          <MoreVerticalIcon className="size-5" />
-        </button>
-      </header>
-
-      <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto bg-wallpaper px-3 py-3">
-        {messages.map((m) => (
+  let thread: ReactNode;
+  if (status === "loading") thread = <LoadingState count={4} />;
+  else if (status === "error")
+    thread = (
+      <ErrorState title="Unable to load messages" description="Check your connection and try again." action={<Button variant="secondary" onClick={() => go(path)}>Try again</Button>} />
+    );
+  else if (chat.messages.length === 0)
+    thread = <EmptyState icons={[MessageCircle]} title="No messages yet" description={`Send the first message to ${chat.title}.`} />;
+  else
+    thread = (
+      <>
+        {chat.messages.map((m) => (
           <div className="contents" key={m.id}>
-            {m.day && <p className="my-2 self-center rounded-full bg-black/20 px-2.5 py-0.5 font-medium text-white text-xs dark:bg-white/10">{m.day}</p>}
+            {m.day ? <p className="my-2 self-center rounded-full bg-muted px-3 py-0.5 text-xs font-medium text-muted-foreground">{m.day}</p> : null}
             {m.kind === "service" ? (
-              <p className="self-center rounded-full bg-black/20 px-2.5 py-0.5 text-white text-xs dark:bg-white/10">{m.text}</p>
+              <p className="self-center rounded-full bg-muted px-3 py-0.5 text-xs text-muted-foreground">{m.text}</p>
             ) : (
-              <div onDoubleClick={() => react(m.id, "👍")} onClick={() => setReplyTo(m)} role="presentation">
-                <Bubble chat={chat} m={m} onReact={(e) => react(m.id, e)} quoted={messages.find((x) => x.id === m.replyTo)} />
+              <div className={cn("flex flex-col", m.from === "me" ? "items-end" : "items-start")}>
+                <Bubble chat={chat} m={m} quoted={chat.messages.find((x) => x.id === m.replyTo)} selected={selected === m.id} onSelect={() => setSelected(selected === m.id ? null : m.id)} />
+                <Reactions chat={chat} m={m} />
+                {selected === m.id ? (
+                  <div className="mt-1 flex items-center gap-1 rounded-full border bg-card p-1 shadow-sm">
+                    <Button size="sm" variant="ghost" onClick={() => { setReplyTo(m); setSelected(null); }}>
+                      <Reply />
+                      Reply
+                    </Button>
+                    {quickReactions.map((e) => (
+                      <Button key={e} size="icon-sm" variant="ghost" aria-label={`React ${e}`} onClick={() => { react(chat.id, m.id, e); setSelected(null); }}>
+                        <span aria-hidden>{e}</span>
+                      </Button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             )}
           </div>
         ))}
         <div ref={end} />
-      </div>
+      </>
+    );
 
-      <footer className="shrink-0 border-t bg-header">
-        {replyTo && (
-          <div className="flex items-center gap-2 border-b px-4 py-1.5 text-sm">
-            <span className="h-8 w-0.5 rounded-full bg-accent" />
-            <span className="min-w-0 flex-1">
-              <span className="block font-medium text-accent text-xs">Reply to {senderOf(chat, replyTo.from)}</span>
-              <span className="block truncate text-muted-foreground">{replyTo.text ?? "Media"}</span>
-            </span>
-            <span className="flex gap-1">{quickReactions.map((e) => <button className="rounded-full p-1 text-base" key={e} onClick={() => { react(replyTo.id, e); setReplyTo(null); }} type="button">{e}</button>)}</span>
-            <button aria-label="Cancel reply" className="px-1 text-muted-foreground" onClick={() => setReplyTo(null)} type="button">✕</button>
-          </div>
-        )}
-        <form className="flex items-center gap-1 px-2 py-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
-          <SmileIcon className="mx-2 size-6 shrink-0 text-muted-foreground" />
-          <input aria-label="Message" className="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-muted-foreground" onChange={(e) => setDraft(e.target.value)} placeholder="Message" value={draft} />
-          {draft.trim() ? (
-            <button aria-label="Send" className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground" type="submit">
-              <SendIcon className="size-5" />
-            </button>
-          ) : (
-            <>
-              <PaperclipIcon className="mx-2 size-6 shrink-0 text-muted-foreground" />
-              <MicIcon className="mx-2 size-6 shrink-0 text-muted-foreground" />
-            </>
-          )}
-        </form>
-      </footer>
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      {header}
+      <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto bg-muted px-3 py-3" aria-busy={status === "loading"}>
+        {thread}
+      </div>
+      {chat.readOnly ? (
+        <p className="shrink-0 border-t bg-background px-4 py-3 text-center text-sm text-muted-foreground">Only admins can post in this channel.</p>
+      ) : (
+        <footer className="shrink-0 border-t bg-background">
+          {replyTo ? (
+            <div className="flex items-center gap-2 border-b px-4 py-2 text-sm">
+              <span className="h-8 w-0.5 rounded-full bg-brand" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-medium text-brand">Reply to {senderOf(chat, replyTo.from)}</span>
+                <span className="block truncate text-muted-foreground">{replyTo.text ?? (replyTo.kind === "voice" ? "Voice message" : "Photo")}</span>
+              </span>
+              <Button variant="ghost" size="icon-sm" aria-label="Cancel reply" onClick={() => setReplyTo(null)}>
+                <X />
+              </Button>
+            </div>
+          ) : null}
+          <form
+            className="flex items-center gap-2 p-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              send();
+            }}
+          >
+            <Input aria-label="Message" placeholder="Message" value={draft} onChange={(e) => setDraft(e.target.value)} />
+            {draft.trim() ? (
+              <Button type="submit" size="icon" aria-label="Send message">
+                <Send />
+              </Button>
+            ) : null}
+          </form>
+        </footer>
+      )}
     </div>
   );
 }
