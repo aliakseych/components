@@ -1,17 +1,19 @@
 "use client";
 
-export function AmountInput({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+import { Input } from "@/components/ui/input";
+
+export function AmountInput({ value, onChange, label = "Сумма вложения" }: { value: number; onChange: (v: number) => void; label?: string }) {
   return (
-    <div className="flex items-baseline justify-center gap-2 py-4">
-      <input
-        aria-label="Сумма вложения"
+    <div className="flex items-center gap-2">
+      <Input
+        aria-label={label}
         inputMode="numeric"
-        className="w-full min-w-0 bg-transparent text-center text-4xl font-semibold tabular outline-none placeholder:text-muted-foreground/50"
+        className="text-right text-2xl font-semibold tabular"
         placeholder="0"
         value={value ? value.toLocaleString("ru-RU") : ""}
         onChange={(e) => onChange(Number(e.target.value.replace(/\D/g, "").slice(0, 13)))}
       />
-      <span className="text-muted-foreground">сум</span>
+      <span className="text-sm text-muted-foreground">сум</span>
     </div>
   );
 }

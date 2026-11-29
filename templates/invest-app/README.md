@@ -7,6 +7,12 @@ It runs in two modes:
 - **Sample data (default).** No server needed. `src/lib/mock-api.ts` answers every request from `src/sample/data.ts`, including the AI assistant, and keeps changes (top-ups, investments, actions) in memory.
 - **Real API.** `server/` is the Django + Postgres API with the LLM assistant, deal analysis, insights and an MCP endpoint for outside agents. Set `VITE_API_URL` and the same screens talk to it.
 
+## Built on the kit
+
+Screens use the shared kit (`src/components/kit/*`: page-header, list-row, stat, content-card, empty-state, error-state, loading-state, section, form-field, tactile-button, badge-status, confirm-dialog) plus `Gate` in `src/components/screen.tsx`. Add `?state=loading` or `?state=error` to any data screen to see those states.
+
+Removed because no data, state or permission backed them: ticker strip, progress rings and decorative charts, glass cards, count-up numbers, per-block "Ask AI" pills (one per page header remains), duplicate demo promos, the floating invest bar, parameter chips and an invented deposit comparison. Key figures are one compact card (`Figures`) instead of one card per number.
+
 ## Run it
 
 ```bash

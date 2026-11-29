@@ -7,7 +7,7 @@ import { NavDepth } from "@/components/nav-depth";
 import { TabBar } from "@/components/tab-bar";
 import { Toaster } from "@/components/ui/sonner";
 import { NotFoundPage, routes } from "@/routes";
-import { RouterProvider, Routes, type RouterMode } from "@/shims/router";
+import { RouterProvider, Routes, useRouter, type RouterMode } from "@/shims/router";
 import { setConfig, type InvestAppConfig, type Brand } from "@/template.config";
 
 export interface InvestAppProps {
@@ -15,6 +15,26 @@ export interface InvestAppProps {
   /** First path in memory mode, e.g. "/deals/2". */
   initialPath?: string;
   config?: Partial<InvestAppConfig> & { brand?: Partial<Brand> };
+}
+
+/** Kit rows are plain anchors: in-app links go through the router instead of reloading the page. */
+function AnchorRouting({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return (
+    <div
+      className="contents"
+      onClick={(e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const anchor = (e.target as HTMLElement).closest("a");
+        const href = anchor?.getAttribute("href");
+        if (!anchor || !href?.startsWith("/") || anchor.target === "_blank") return;
+        e.preventDefault();
+        router.push(href);
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function InvestApp({ mode = "history", initialPath = "/", config }: InvestAppProps) {
@@ -26,7 +46,7 @@ export function InvestApp({ mode = "history", initialPath = "/", config }: Inves
     <RouterProvider initialPath={initialPath} mode={mode}>
       {/* The app column is an inner container, not body: drawer scroll locks rewrite body padding. */}
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background font-sans text-foreground antialiased">
-        <Routes notFound={NotFoundPage} routes={routes} />
+        <AnchorRouting><Routes notFound={NotFoundPage} routes={routes} /></AnchorRouting>
       </div>
       <Suspense>
         <NavDepth />

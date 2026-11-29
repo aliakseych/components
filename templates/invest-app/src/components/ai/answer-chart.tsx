@@ -4,13 +4,13 @@ import { Area, AreaChart, Bar, BarChart, Cell, Line, LineChart, Pie, PieChart, T
 import { ChartContainer } from "@/components/ui/chart";
 import type { AiChart } from "@/lib/types";
 
-const colors = ["var(--lime)", "var(--accent)", "#a5b4fc", "#84cc16", "#c4b5fd"];
-const config = { value: { label: "Значение", color: "var(--lime)" } };
+const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
+const config = { value: { label: "Значение", color: "var(--chart-1)" } };
 
 export function AnswerChart({ chart }: { chart: AiChart }) {
   const unit = chart.unit.trim().replace(/^млн\s*сум$/i, "млн");
   const format = (value: number) => `${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value)}${/^(?:сум|дней|дня|день|дн\.)$/i.test(unit) ? "\u00a0" : ""}${unit}`;
-  const tooltip = <Tooltip formatter={(value) => format(Number(value))} contentStyle={{ borderRadius: 16, fontSize: 12 }} />;
+  const tooltip = <Tooltip formatter={(value) => format(Number(value))} contentStyle={{ borderRadius: 14, fontSize: 12 }} />;
   // Подписи оси — коротко, чтобы не обрезались: «3,6млн», «450тыс», иначе как в подсказке.
   const short = (value: number) => {
     const n = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
@@ -20,7 +20,7 @@ export function AnswerChart({ chart }: { chart: AiChart }) {
   };
   const axes = <><XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} /><YAxis tickFormatter={short} tickLine={false} axisLine={false} tick={{ fontSize: 10 }} width={48} /></>;
   return (
-    <div className="min-w-0 rounded-[24px] bg-card p-4">
+    <div className="min-w-0 rounded-xl bg-card p-4">
       <p className="mb-2 text-sm font-semibold">{chart.title}</p>
       <ChartContainer config={config} className="h-48 w-full">
         {chart.type === "pie" ? (

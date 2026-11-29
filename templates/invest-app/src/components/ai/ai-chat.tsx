@@ -1,10 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ArrowDown, Building2, FileText, RotateCcw, SlidersHorizontal, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, Building2, FileText, RotateCcw, SlidersHorizontal, Zap } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
 import { AgentActionSheet } from "@/components/agent/action-sheet";
+import { Button } from "@/components/kit/tactile-button";
 import { Calculator } from "@/components/deal/calculator";
 import { AnswerChart } from "@/components/ai/answer-chart";
 import { ChatBubble, RichText } from "@/components/ai/chat-bubble";
@@ -48,7 +49,7 @@ function ContextPill({ ctx, deals }: { ctx: MessageContext; deals: Record<number
   const category = ctx.kind === "deal" && ctx.deal_id ? deals[ctx.deal_id]?.category : ctx.pool;
   const Icon = ctx.kind === "company" ? Building2 : ctx.kind === "filters" ? SlidersHorizontal : (category && CATEGORY_ICON[category as keyof typeof CATEGORY_ICON]) || FileText;
   const label = ctx.kind === "deal" && ctx.deal_id && ctx.label.startsWith("Сделка") && deals[ctx.deal_id] ? ctx.label.replace(/^Сделка/, deals[ctx.deal_id]!.ticker) : ctx.label;
-  return <div className="flex justify-end"><span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-accent/60 px-3 py-1 text-xs text-accent-foreground"><Icon className="size-3.5 shrink-0" /><span>{label}</span></span></div>;
+  return <div className="flex justify-end"><span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-muted px-3 py-1 text-xs text-muted-foreground"><Icon className="size-3.5 shrink-0" /><span>{label}</span></span></div>;
 }
 
 export function AiChat(props: AiChatProps) {
@@ -64,7 +65,7 @@ function ChatEdges() {
 
 function ScrollDown() {
   const { isAtBottom, scrollToBottom } = useStickToBottomContext();
-  return !isAtBottom ? <button type="button" onClick={() => void scrollToBottom()} aria-label="Вниз" className="absolute bottom-3 right-4 flex size-11 items-center justify-center rounded-full bg-card shadow-md"><ArrowDown className="size-5" /></button> : null;
+  return !isAtBottom ? <button type="button" onClick={() => void scrollToBottom()} aria-label="Вниз" className="absolute bottom-3 right-4 flex size-11 items-center justify-center rounded-lg bg-card shadow-md"><ArrowDown className="size-5" /></button> : null;
 }
 
 function ChatContent({ context, starters, className, onDealClick, queuedQuestion, onQuestionConsumed }: AiChatProps) {
@@ -142,16 +143,16 @@ function ChatContent({ context, starters, className, onDealClick, queuedQuestion
     setMessages((current) => current.map((message) => message.action?.id === updated.id ? { ...message, action: updated } : message));
   }
   // Высота по тексту (без обрезки), одинаковая ширина колонок, умеренное скругление.
-  const chips = (items: string[]) => <div className="stagger grid w-full grid-cols-2 gap-2">{items.map((item) => <button key={item} type="button" disabled={pending} onClick={() => send(item)} className="flex min-h-11 w-full min-w-0 items-center justify-start rounded-[14px] bg-accent px-3 py-2 text-left text-sm leading-snug text-accent-foreground disabled:opacity-50"><span className="break-words">{item}</span></button>)}</div>;
+  const chips = (items: string[]) => <div className="stagger grid w-full grid-cols-2 gap-2">{items.map((item) => <button key={item} type="button" disabled={pending} onClick={() => send(item)} className="flex min-h-11 w-full min-w-0 items-center justify-start rounded-lg border border-border bg-card px-3 py-2 text-left text-sm disabled:opacity-50"><span className="break-words">{item}</span></button>)}</div>;
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col bg-background", className)}>
-      <div className="flex shrink-0 items-center gap-3 px-4 py-4"><span className="flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-5" /></span><div className="min-w-0 flex-1"><h2 className="font-semibold">ИИ-помощник</h2><p className="text-xs text-muted-foreground">на основе данных биржи</p></div><button type="button" onClick={clear} aria-label="Новый чат" title="Новый чат" className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary"><RotateCcw className="size-5" /></button></div>
+      <div className="flex shrink-0 items-center gap-3 px-4 py-4"><div className="min-w-0 flex-1"><h2 className="text-sm font-semibold">ИИ-помощник</h2><p className="text-xs text-muted-foreground">на основе данных биржи</p></div><button type="button" onClick={clear} aria-label="Новый чат" title="Новый чат" className="flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary"><RotateCcw className="size-5" /></button></div>
       <StickToBottom className="relative min-h-0 flex-1" resize="smooth" initial="instant">
         <StickToBottom.Content className="space-y-4 px-4 py-4" scrollClassName="edge-fade-y h-full" aria-live="polite">
-          {messages.length === 0 && <><ChatBubble role="assistant">Здравствуйте! Я помогу разобраться в сделках и ваших инвестициях. Что вас интересует?</ChatBubble><div className="ml-10">{chips(questions)}</div></>}
-          {messages.map((message, index) => <div key={index} className="rise space-y-2">{message.role === "user" && message.ctx && <ContextPill ctx={message.ctx} deals={deals} />}{message.role === "assistant" && message.thoughtSeconds !== undefined && <Thinking working={false} elapsed={message.thoughtSeconds} />}<ChatBubble role={message.role}>{message.role === "assistant" ? <RichText text={message.content} /> : message.content}</ChatBubble>{message.role === "assistant" && <div className="ml-10 space-y-2">{message.chart && <AnswerChart chart={message.chart} />}{message.calc && deals[message.calc.deal_id] && <div className="-ml-10"><Calculator deal={deals[message.calc.deal_id]!} initialAmount={message.calc.amount ?? undefined} inChat /></div>}{message.action && <div className="rounded-[24px] border border-accent bg-card p-4"><div className="flex items-center gap-2 font-semibold"><Zap className="size-5 text-accent-foreground" />{message.action.title}</div><p className="mt-2 text-lg font-semibold tabular">{money(message.action.amount)}</p><p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{message.action.reason}</p><button type="button" onClick={() => setAction(message.action!)} className="mt-3 min-h-11 rounded-full bg-accent px-4 text-sm font-medium text-accent-foreground">Посмотреть действие</button></div>}{message.deal_ids?.map((id) => deals[id] ? <DealChip key={id} deal={deals[id]!} onClick={onDealClick} /> : null)}{!!message.suggestions?.length && chips(message.suggestions)}</div>}</div>)}
+          {messages.length === 0 && <><ChatBubble role="assistant">Здравствуйте! Я помогу разобраться в сделках и ваших инвестициях. Что вас интересует?</ChatBubble><div>{chips(questions)}</div></>}
+          {messages.map((message, index) => <div key={index} className="rise space-y-2">{message.role === "user" && message.ctx && <ContextPill ctx={message.ctx} deals={deals} />}{message.role === "assistant" && message.thoughtSeconds !== undefined && <Thinking working={false} elapsed={message.thoughtSeconds} />}<ChatBubble role={message.role}>{message.role === "assistant" ? <RichText text={message.content} /> : message.content}</ChatBubble>{message.role === "assistant" && <div className="space-y-2">{message.chart && <AnswerChart chart={message.chart} />}{message.calc && deals[message.calc.deal_id] && <div><Calculator deal={deals[message.calc.deal_id]!} initialAmount={message.calc.amount ?? undefined} inChat /></div>}{message.action && <div className="rounded-xl border border-border bg-card p-4"><div className="flex items-center gap-2 font-semibold"><Zap className="size-4 text-brand" />{message.action.title}</div><p className="mt-2 text-base font-semibold tabular">{money(message.action.amount)}</p><p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{message.action.reason}</p><Button size="sm" className="mt-3" onClick={() => setAction(message.action!)}>Открыть</Button></div>}{message.deal_ids?.map((id) => deals[id] ? <DealChip key={id} deal={deals[id]!} onClick={onDealClick} /> : null)}{!!message.suggestions?.length && chips(message.suggestions)}</div>}</div>)}
           {pending && <><Thinking working /><AnswerSkeleton /></>}
-          {error && <>{errorThoughtSeconds !== null && <Thinking working={false} elapsed={errorThoughtSeconds} />}<ChatBubble role="assistant"><span className="text-destructive">{error}</span><br /><button type="button" onClick={() => void request(messages, activeContext.current ?? requestContext)} className="mt-2 min-h-11 rounded-full bg-secondary px-4 text-sm font-medium text-foreground">Повторить</button></ChatBubble></>}
+          {error && <>{errorThoughtSeconds !== null && <Thinking working={false} elapsed={errorThoughtSeconds} />}<ChatBubble role="assistant"><span className="text-destructive">{error}</span><br /><Button size="sm" variant="secondary" className="mt-2" onClick={() => void request(messages, activeContext.current ?? requestContext)}>Повторить</Button></ChatBubble></>}
         </StickToBottom.Content>
         <ScrollDown />
         <ChatEdges />

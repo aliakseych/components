@@ -1,21 +1,15 @@
 import Link from "next/link";
-import { CATEGORY_ICON, CATEGORY_TONE, pct } from "@/lib/format";
-import type { DealDetail } from "@/lib/types";
+import { CATEGORY_ICON } from "@/lib/format";
+import { pct } from "@/lib/format";
+import type { DealSummary } from "@/lib/types";
 
-export function DealChip({ deal, onClick }: { deal: DealDetail; onClick?: () => void }) {
+export function DealChip({ deal, onClick }: { deal: Pick<DealSummary, "id" | "category" | "ticker" | "title" | "investor_rate">; onClick?: () => void }) {
   const Icon = CATEGORY_ICON[deal.category];
-  const tone = CATEGORY_TONE[deal.category];
-
   return (
-    <Link href={`/deals/${deal.id}`} onClick={onClick} className="flex min-h-12 min-w-0 items-center gap-2 rounded-full bg-card p-1 pr-3">
-      <span className={`flex size-10 shrink-0 items-center justify-center rounded-full ${tone.bg} ${tone.fg}`}>
-        <Icon className="size-5" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold">{deal.ticker}</span>
-        <span className="block truncate text-xs text-muted-foreground">{deal.title}</span>
-      </span>
-      <span className="shrink-0 text-sm font-semibold tabular text-gain">{pct(deal.investor_rate, 2)}</span>
+    <Link href={`/deals/${deal.id}`} onClick={onClick} className="flex min-h-11 items-center gap-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
+      <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <span className="min-w-0 flex-1"><span className="block text-xs text-muted-foreground">{deal.ticker}</span><span className="block truncate font-medium">{deal.title}</span></span>
+      <span className="font-semibold tabular text-success">{pct(deal.investor_rate, 2)}</span>
     </Link>
   );
 }

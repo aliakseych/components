@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { ChevronsRight, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// «Потяните, чтобы …»: подтверждение действия с деньгами жестом. onConfirm вызывается,
-// когда ручку дотянули до конца; пока промис не завершён, показывается загрузка.
+// "Swipe to ..." confirms a money action with a gesture. onConfirm runs when the knob
+// reaches the end; while the promise is pending a spinner shows. Enter and Space also confirm.
 export function SwipeConfirm({
   label,
   onConfirm,
@@ -23,7 +23,7 @@ export function SwipeConfirm({
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [width, setWidth] = useState(0);
-  const KNOB = 56;
+  const KNOB = 48;
   const max = Math.max(0, width - KNOB - 8);
 
   async function release() {
@@ -45,21 +45,11 @@ export function SwipeConfirm({
   return (
     <div
       ref={track}
-      className={cn(
-        "relative h-16 w-full touch-none select-none overflow-hidden rounded-full p-1 transition-colors",
-        off && !busy ? "bg-muted" : "bg-primary",
-        className,
-      )}
+      className={cn("relative h-14 w-full touch-none select-none overflow-hidden rounded-xl p-1 transition-colors", off && !busy ? "bg-muted" : "bg-brand", className)}
     >
-      <div
-        className="absolute inset-y-1 left-1 rounded-full bg-lime"
-        style={{ width: x + KNOB, transition: drag ? "none" : "width .3s" }}
-      />
+      <div className="absolute inset-y-1 left-1 rounded-lg bg-success" style={{ width: x + KNOB, transition: drag ? "none" : "width .3s" }} />
       <span
-        className={cn(
-          "pointer-events-none absolute inset-0 flex items-center justify-center pl-12 text-base font-semibold",
-          off && !busy ? "text-muted-foreground" : "text-primary-foreground",
-        )}
+        className={cn("pointer-events-none absolute inset-0 flex items-center justify-center pl-12 text-sm font-semibold", off && !busy ? "text-muted-foreground" : "text-brand-foreground")}
         style={{ opacity: 1 - progress }}
       >
         {label}
@@ -77,7 +67,7 @@ export function SwipeConfirm({
         }}
         onPointerMove={(e) => drag && setX(Math.max(0, Math.min(max, e.clientX - start.current)))}
         onPointerUp={release}
-        // Жест прервала система (скролл, звонок) — это не согласие: только сброс.
+        // The system interrupted the gesture (scroll, call): that is not consent, only reset.
         onPointerCancel={() => {
           setDrag(false);
           setX(0);
@@ -93,10 +83,10 @@ export function SwipeConfirm({
             }
           }
         }}
-        className="relative z-10 flex size-14 items-center justify-center rounded-full bg-white text-primary shadow-md disabled:opacity-60"
+        className="relative z-10 flex size-12 items-center justify-center rounded-lg bg-background text-brand shadow-sm disabled:opacity-60"
         style={{ transform: `translateX(${x}px)`, transition: drag ? "none" : "transform .3s" }}
       >
-        {busy ? <Loader2 className="size-6 animate-spin" /> : <ChevronsRight className="size-6" />}
+        {busy ? <Loader2 className="size-5 animate-spin" /> : <ChevronsRight className="size-5" />}
       </button>
     </div>
   );

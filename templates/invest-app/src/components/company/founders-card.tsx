@@ -1,13 +1,13 @@
 // Доли — это части целого: сплошной пай-чарт без скруглённых концов (маленькая доля видна честно).
-import { GlassCard } from "@/components/viz/glass-card";
+import { ContentCard } from "@/components/kit/content-card";
 import { pct } from "@/lib/format";
 import type { Founder } from "@/lib/types";
 
 const COLORS = [
-  { fill: "fill-gain", dot: "bg-gain" },
-  { fill: "fill-[oklch(0.6_0.14_300)]", dot: "bg-[oklch(0.6_0.14_300)]" },
-  { fill: "fill-[oklch(0.6_0.12_235)]", dot: "bg-[oklch(0.6_0.12_235)]" },
-  { fill: "fill-[oklch(0.7_0.15_55)]", dot: "bg-[oklch(0.7_0.15_55)]" },
+  { fill: "fill-chart-1", dot: "bg-chart-1" },
+  { fill: "fill-chart-2", dot: "bg-chart-2" },
+  { fill: "fill-chart-3", dot: "bg-chart-3" },
+  { fill: "fill-chart-4", dot: "bg-chart-4" },
 ];
 
 function Pie({ values, size = 128 }: { values: number[]; size?: number }) {
@@ -29,8 +29,7 @@ function Pie({ values, size = 128 }: { values: number[]; size?: number }) {
 
 export function FoundersCard({ founders }: { founders: Founder[] }) {
   return (
-    <GlassCard className="space-y-4">
-      <h2 className="text-lg font-semibold">Доли учредителей</h2>
+    <ContentCard title="Доли учредителей">
       {founders.length ? (
         <div className="flex flex-wrap items-center justify-center gap-5">
           <Pie values={founders.map((founder) => founder.share_pct)} />
@@ -45,6 +44,6 @@ export function FoundersCard({ founders }: { founders: Founder[] }) {
           </ul>
         </div>
       ) : <p className="text-sm text-muted-foreground">Нет данных об учредителях</p>}
-    </GlassCard>
+    </ContentCard>
   );
 }

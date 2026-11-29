@@ -3,7 +3,7 @@
 import { resetClientSession } from "@/lib/client-session";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/kit/tactile-button";
 import { api } from "@/lib/api";
 
 export function LogoutButton() {
@@ -11,10 +11,10 @@ export function LogoutButton() {
   return (
     <Button
       variant="secondary"
-      className="h-12 w-full rounded-full"
+      className="w-full"
       onClick={async () => {
         await api("/auth/logout/", { method: "POST" });
-        // Главная в кэше могла сохраниться с балансом — убираем перед уходом.
+        // The cached home page may still hold the balance: clear it before leaving.
         await resetClientSession();
         router.push("/login");
         router.refresh();

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, Coins, Rocket, Scale, Send, Shield, Sparkles } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { ChatBubble, ChatTyping, RichText } from "@/components/ai/chat-bubble";
 import { api, ApiError } from "@/lib/api";
 import { useScrollEdges } from "@/lib/motion";
 import { AnswerSkeleton } from "@/components/ai/ai-skeletons";
-import { CATEGORY_ICON, CATEGORY_LABEL, CATEGORY_TONE, mln, pct } from "@/lib/format";
+import { Button } from "@/components/kit/tactile-button";
+import { Input } from "@/components/ui/input";
+import { CATEGORY_LABEL, mln, pct } from "@/lib/format";
 import type { AiMessage, AiReply, DealCategory, DealSummary, Investor, RiskLevel, Strategy } from "@/lib/types";
 
 type Answers = {
@@ -20,9 +22,9 @@ type Answers = {
 };
 
 const strategies = [
-  { value: "conservative" as const, label: "Спокойно", hint: "Бережный подход", icon: Shield },
-  { value: "balanced" as const, label: "Баланс", hint: "Доход и осторожность", icon: Scale },
-  { value: "growth" as const, label: "Максимум дохода", hint: "Больше возможностей", icon: Rocket },
+  { value: "conservative" as const, label: "Спокойно", hint: "Бережный подход" },
+  { value: "balanced" as const, label: "Баланс", hint: "Доход и осторожность" },
+  { value: "growth" as const, label: "Максимум дохода", hint: "Больше возможностей" },
 ];
 const risks = [
   { value: "low" as const, label: "Не хочу терять", hint: "Низкий риск" },
@@ -172,29 +174,40 @@ export function OnboardingChat() {
     }
   }
 
+  const option = "h-auto min-h-11 w-full flex-col items-start justify-center gap-0 py-2 text-left";
   return (
     <div className="fixed inset-0 z-50 mx-auto flex max-w-md flex-col bg-background">
-      <header className="flex min-h-16 shrink-0 items-center justify-between px-5">
-        <div className="flex items-center gap-2 font-semibold"><span className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground"><Sparkles className="size-5" /></span> Ваш помощник</div>
-        <button type="button" onClick={skip} disabled={busy} className="min-h-11 px-2 text-sm text-muted-foreground disabled:opacity-50">Пропустить</button>
+      <header className="flex min-h-14 shrink-0 items-center justify-between border-b border-border px-4">
+        <h1 className="text-sm font-semibold">Подбор сделок</h1>
+        <Button variant="ghost" size="sm" onClick={skip} disabled={busy}>Пропустить</Button>
       </header>
       <div ref={scrollEdges} className="edge-fade-y min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
         {messages.map((message, index) => <div key={index} className="rise"><ChatBubble role={message.role}><RichText text={message.content} /></ChatBubble></div>)}
         {typing && (thinking ? <AnswerSkeleton chart={false} /> : <ChatTyping />)}
-        {!typing && step === 0 && <div className="stagger space-y-2 pl-10">{strategies.map(({ value, label, hint, icon: Icon }) => <button type="button" key={value} disabled={busy} onClick={() => void advance(label, { ...answers, strategy: value })} className="flex min-h-16 w-full items-center gap-3 rounded-2xl bg-card p-3 text-left"><span className="flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground"><Icon className="size-5" /></span><span><span className="block font-semibold">{label}</span><span className="block text-xs text-muted-foreground">{hint}</span></span></button>)}</div>}
-        {!typing && step === 1 && <div className="stagger space-y-2 pl-10">{risks.map(({ value, label, hint }, index) => <button type="button" key={value} disabled={busy} onClick={() => void advance(label, { ...answers, risk_level: value })} className="flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl bg-card p-3 text-left"><span><span className="block font-semibold">{label}</span><span className="block text-xs text-muted-foreground">{hint}</span></span><span className="flex gap-1" aria-hidden>{[0, 1, 2].map((segment) => <span key={segment} className={`h-2 w-5 rounded-full ${segment <= index ? "bg-primary" : "bg-muted"}`} />)}</span></button>)}</div>}
-        {!typing && step === 2 && <div className="stagger space-y-2 pl-10">{horizons.map(({ value, label, hint }) => <button type="button" key={value} disabled={busy} onClick={() => void advance(label, { ...answers, horizon_days: value })} className="flex min-h-16 w-full items-center gap-3 rounded-2xl bg-card p-3 text-left"><CalendarDays className="size-5 text-accent-foreground" /><span><span className="block font-semibold">{label}</span><span className="block text-xs text-muted-foreground">{hint}</span></span></button>)}</div>}
-        {!typing && step === 3 && <div className="stagger flex flex-wrap gap-2 pl-10">{[1, 5, 10, 25].map((amount) => <button type="button" key={amount} disabled={busy} onClick={() => void advance(`${amount}млн`, { ...answers, monthly_amount: amount * 1_000_000 })} className="flex min-h-12 items-center gap-2 rounded-full bg-card px-4 font-semibold"><Coins className="size-4 text-accent-foreground" />{amount}млн</button>)}</div>}
-        {!typing && step === 4 && <div className="space-y-3 pl-10"><div className="flex flex-wrap gap-2">{categories.map((category) => { const Icon = CATEGORY_ICON[category]; const selected = answers.categories.includes(category); const tone = CATEGORY_TONE[category]; return <button type="button" key={category} aria-pressed={selected} disabled={busy} onClick={() => setAnswers({ ...answers, categories: selected ? answers.categories.filter((item) => item !== category) : [...answers.categories, category] })} className={`flex min-h-12 items-center gap-2 rounded-full px-4 font-medium ${selected ? `${tone.bg} ${tone.fg}` : "bg-card"}`}><Icon className="size-4" />{CATEGORY_LABEL[category]}{selected && <Check className="size-4" />}</button>; })}</div><button type="button" disabled={busy} onClick={() => void advance(answers.categories.map((category) => CATEGORY_LABEL[category]).join(", ") || "Любые товары", answers)} className="min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground">Готово</button></div>}
-        {deals.map((deal) => <Link key={deal.id} href={`/deals/${deal.id}`} className="ml-10 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 font-medium"><span>{deal.title}</span><span className="shrink-0 tabular text-gain">{pct(deal.investor_rate, 2)}</span></Link>)}
-        {error && <p role="alert" className="pl-10 text-sm text-destructive">{error}</p>}
-        {step === 5 && !busy && !saved && <button type="button" onClick={() => void saveProfile(answers)} className="ml-10 min-h-12 rounded-full bg-primary px-5 text-primary-foreground">Повторить сохранение</button>}
-        {step === 5 && saved && !busy && <button type="button" onClick={() => { router.push("/"); router.refresh(); }} className="min-h-14 w-full rounded-full bg-primary px-5 font-semibold text-primary-foreground">Перейти к сделкам</button>}
+        {!typing && step === 0 && <div className="stagger space-y-2">{strategies.map(({ value, label, hint }) => <Button key={value} variant="secondary" className={option} disabled={busy} onClick={() => void advance(label, { ...answers, strategy: value })}><span>{label}</span><span className="text-xs font-normal text-muted-foreground">{hint}</span></Button>)}</div>}
+        {!typing && step === 1 && <div className="stagger space-y-2">{risks.map(({ value, label, hint }) => <Button key={value} variant="secondary" className={option} disabled={busy} onClick={() => void advance(label, { ...answers, risk_level: value })}><span>{label}</span><span className="text-xs font-normal text-muted-foreground">{hint}</span></Button>)}</div>}
+        {!typing && step === 2 && <div className="stagger space-y-2">{horizons.map(({ value, label, hint }) => <Button key={value} variant="secondary" className={option} disabled={busy} onClick={() => void advance(label, { ...answers, horizon_days: value })}><span>{label}</span><span className="text-xs font-normal text-muted-foreground">{hint}</span></Button>)}</div>}
+        {!typing && step === 3 && <div className="stagger flex flex-wrap gap-2">{[1, 5, 10, 25].map((amount) => <Button key={amount} variant="secondary" disabled={busy} onClick={() => void advance(`${amount} млн`, { ...answers, monthly_amount: amount * 1_000_000 })}>{amount} млн</Button>)}</div>}
+        {!typing && step === 4 && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {categories.map((category) => {
+                const selected = answers.categories.includes(category);
+                return <Button key={category} size="sm" variant={selected ? "brand" : "secondary"} aria-pressed={selected} disabled={busy} onClick={() => setAnswers({ ...answers, categories: selected ? answers.categories.filter((item) => item !== category) : [...answers.categories, category] })}>{CATEGORY_LABEL[category]}</Button>;
+              })}
+            </div>
+            <Button className="w-full" disabled={busy} onClick={() => void advance(answers.categories.map((category) => CATEGORY_LABEL[category]).join(", ") || "Любые товары", answers)}>Продолжить</Button>
+          </div>
+        )}
+        {deals.map((deal) => <Link key={deal.id} href={`/deals/${deal.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium"><span>{deal.title}</span><span className="shrink-0 tabular text-success">{pct(deal.investor_rate, 2)}</span></Link>)}
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        {step === 5 && !busy && !saved && <Button variant="secondary" onClick={() => void saveProfile(answers)}>Повторить сохранение</Button>}
+        {step === 5 && saved && !busy && <Button className="w-full" onClick={() => { router.push("/deals"); router.refresh(); }}>Перейти к сделкам</Button>}
         <div ref={end} />
       </div>
-      <form onSubmit={ask} className="flex shrink-0 items-center gap-2 bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Спросите что угодно…" aria-label="Спросите что угодно" className="min-h-12 min-w-0 flex-1 rounded-full bg-card px-4 outline-none" />
-        <button type="submit" aria-label="Отправить" disabled={!input.trim() || busy || typing} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-5" /></button>
+      <form onSubmit={ask} className="flex shrink-0 items-center gap-2 border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">
+        <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Задать вопрос" aria-label="Задать вопрос" />
+        <Button type="submit" size="icon" aria-label="Отправить" disabled={!input.trim() || busy || typing}><ArrowUp /></Button>
       </form>
     </div>
   );

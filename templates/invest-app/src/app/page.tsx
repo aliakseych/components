@@ -1,72 +1,119 @@
 import Link from "next/link";
+import { Figures } from "@/components/figures";
 import { Suspense } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { CalendarDays, Wallet } from "lucide-react";
 import { AgentActionsBanner } from "@/components/agent/actions-banner";
-import { AskAiButton } from "@/components/ai/ask-ai-button";
-import { InsightsSkeleton } from "@/components/ai/ai-skeletons";
 import { InsightsCard } from "@/components/ai/insights-card";
-import { HomeBalance } from "@/components/home-balance";
-import { Logo } from "@/components/logo";
-import { PoolCard } from "@/components/pool-card";
-import { TickerStrip } from "@/components/ticker-strip";
-import { Skeleton } from "@/components/ui/skeleton";
-import { GlassCard } from "@/components/viz/glass-card";
-import { Ring } from "@/components/viz/ring";
-import { CATEGORY_ICON, CATEGORY_TONE, pct } from "@/lib/format";
+import { Button } from "@/components/kit/tactile-button";
+import { ContentCard } from "@/components/kit/content-card";
+import { EmptyState } from "@/components/kit/empty-state";
+import { List } from "@/components/kit/list-row";
+import { PageHeader } from "@/components/kit/page-header";
+import { Section } from "@/components/kit/section";
+import { Stat } from "@/components/kit/stat";
+import { Gate, Screen, useScreenStatus } from "@/components/screen";
+import { TopupDrawer } from "@/components/topup-drawer";
+import { CATEGORY_ICON, dateShort, mln, money, pct } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 import { useTitle } from "@/lib/use-title";
-import { useScrollEdges } from "@/lib/motion";
-import { getConfig } from "@/template.config";
 import type { DealSummary, Investor, Pool, PortfolioItem, Stats } from "@/lib/types";
 
 export default function HomePage() {
   useTitle(null);
-  return <main className="stagger space-y-7 p-4 pb-32">
-    <Suspense fallback={<><Skeleton className="h-12 rounded-full" /><Skeleton className="h-64 rounded-[28px]" /></>}><AccountOverview /></Suspense>
-    <Suspense fallback={<div className="space-y-5"><Skeleton className="h-12 rounded-full" /><Skeleton className="h-64 rounded-[28px]" /><Skeleton className="h-32 rounded-[28px]" /></div>}><Explore /></Suspense>
-  </main>;
+  return (
+    <Screen>
+      <Suspense>
+        <Home />
+      </Suspense>
+    </Screen>
+  );
 }
 
-function AccountOverview() {
+function Home() {
   const meState = useApi<Investor>("/me/");
   const me = meState.data;
   const ready = meState.status === "ready";
-  const portfolio = useApi<{ items: PortfolioItem[] }>(ready && me ? "/portfolio/" : null).data;
+  const portfolio = useApi<{ items: PortfolioItem[] }>(ready && me ? "/portfolio/" : null);
   const stats = useApi<Stats>(ready && !me ? "/stats/" : null).data;
-  if (!ready) return <><Skeleton className="h-12 rounded-full" /><Skeleton className="h-64 rounded-[28px]" /></>;
-  return <>
-    <header className="flex items-center justify-between">
-      <Link href="/" aria-label={getConfig().brand.name} className="flex min-h-11 min-w-0 items-center"><Logo /></Link>
-      {me ? <Link href="/account" aria-label="Личный кабинет" className="flex size-11 items-center justify-center rounded-full bg-accent font-semibold text-accent-foreground">{me.name.trim().charAt(0).toUpperCase()}</Link> : <Link href="/login" className="flex min-h-11 items-center rounded-full bg-card px-5 font-semibold">Войти</Link>}
-    </header>
-    {me ? <>
-      <HomeBalance investor={me} portfolio={portfolio?.items ?? []} />
-      <Suspense fallback={null}><AgentActionsBanner /></Suspense>
-      {me.profile.onboarded ? <Suspense fallback={<InsightsSkeleton />}><InsightsCard /></Suspense> : <Link href="/onboarding" className="block"><GlassCard className="flex min-h-16 items-center gap-3 bg-accent"><Sparkles className="size-5 shrink-0" /><span className="font-semibold">Настроить стратегию с ИИ</span></GlassCard></Link>}
-    </> : <GlassCard className="space-y-5">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0"><h1 className="text-4xl font-semibold leading-tight tracking-tight">Вложите<br />в товар</h1><p className="mt-3 text-sm text-muted-foreground">До 20% годовых · от 1млн</p></div>
-        <Ring value={stats?.on_time_pct ?? 0} size={92} stroke={8}><span className="text-lg font-semibold tabular">{pct(stats?.on_time_pct ?? 0)}</span><span className="text-xs text-muted-foreground">в срок</span></Ring>
-      </div>
-      <AskAiButton label="Спросить ИИ, как это работает" question="Как это работает?" block="Как это работает" />
-      <Link href="/login" className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground">Начать <ArrowUpRight className="size-4" /></Link>
-    </GlassCard>}
-  </>;
-}
+  const deals = useApi<{ items: DealSummary[] }>("/deals/");
+  const pools = useApi<{ items: Pool[] }>("/pools/");
+  const status = useScreenStatus(meState.status === "error" || deals.status === "error" || pools.status === "error" ? "error" : ready && deals.data && pools.data ? "ready" : "loading");
+  const collecting = (deals.data?.items ?? []).filter((deal) => deal.status === "collecting").sort((a, b) => b.collected_pct - a.collected_pct).slice(0, 5);
+  const maxRate = Math.max(0, ...(pools.data?.items ?? []).map((pool) => Number(pool.rate_max)));
 
-function Explore() {
-  const leadersEdges = useScrollEdges();
-  const deals = useApi<{ items: DealSummary[] }>("/deals/").data;
-  const pools = useApi<{ items: Pool[] }>("/pools/").data;
-  if (!deals || !pools) return <div className="space-y-5"><Skeleton className="h-12 rounded-full" /><Skeleton className="h-64 rounded-[28px]" /><Skeleton className="h-32 rounded-[28px]" /></div>;
-  const leaders = deals.items.filter((deal) => deal.status === "collecting").sort((a, b) => b.collected_pct - a.collected_pct);
-  return <>
-    <TickerStrip deals={deals.items} />
-    <section className="space-y-4"><h2 className="text-2xl font-semibold tracking-tight">Куда вложить</h2><div className="stagger grid grid-cols-2 gap-2">{pools.items.map((pool) => <PoolCard key={pool.key} pool={pool} />)}</div></section>
-    {leaders.length > 0 && <section className="space-y-4"><h2 className="text-2xl font-semibold tracking-tight">Лидеры сбора</h2><div ref={leadersEdges} className="edge-fade-x stagger -mx-4 flex snap-x gap-4 overflow-x-auto scroll-px-4 px-4 pb-1">{leaders.map((deal) => {
-      const Icon = CATEGORY_ICON[deal.category];
-      const tone = CATEGORY_TONE[deal.category];
-      return <Link key={deal.id} href={`/deals/${deal.id}`} className="flex w-[72px] shrink-0 snap-start flex-col items-center gap-2 text-center"><Ring value={deal.collected_pct} size={72} stroke={4}><span className={`flex size-14 items-center justify-center rounded-full ${tone.bg} ${tone.fg}`}><Icon className="size-6" /></span></Ring><span className="w-full truncate text-sm font-semibold">{deal.ticker}</span></Link>;
-    })}</div></section>}
-  </>;
+  return (
+    <Gate status={status}>
+      {me ? (
+        <>
+          <PageHeader
+            title={`Здравствуйте, ${me.name.trim().split(" ")[0]}`}
+            description="Ваш счёт и вложения"
+            action={Number(me.balance) > 0 ? <Button asChild><Link href="/deals">Выбрать сделку</Link></Button> : <TopupDrawer />}
+          />
+          <Figures items={[{ label: "Свободно", value: mln(me.balance) }, { label: "Вложено", value: mln(me.invested) }, { label: "Ждёте", value: mln(me.income_expected) }]} />
+          {me.next_payout?.due_date && (
+            <ContentCard title="Ближайшая выплата" description={me.next_payout.deal_title}>
+              <Link href={`/portfolio/${me.next_payout.deal_id}`} className="flex items-center gap-3">
+                <CalendarDays className="size-4 text-muted-foreground" aria-hidden />
+                <span className="text-sm font-medium tabular">{dateShort(me.next_payout.due_date)}</span>
+                <span className="ml-auto text-sm font-semibold tabular text-success">+{money(me.next_payout.amount)}</span>
+              </Link>
+            </ContentCard>
+          )}
+          <Suspense><AgentActionsBanner /></Suspense>
+          {me.profile.onboarded ? (
+            <Suspense><InsightsCard /></Suspense>
+          ) : (
+            <List items={[{ id: "onboarding", title: "Настроить стратегию", meta: "Ответьте на 5 вопросов, ИИ подберёт сделки", href: "/onboarding" }]} />
+          )}
+          <Section title="Мои вложения">
+            {portfolio.data?.items.length ? (
+              <List items={portfolio.data.items.map((item) => ({
+                id: String(item.id),
+                icon: CATEGORY_ICON[item.category],
+                title: item.title,
+                meta: `Получено ${pct(Number(item.expected_total) > 0 ? Number(item.received_total) / Number(item.expected_total) * 100 : 0, 0)}`,
+                trailing: <span className="font-semibold tabular">{mln(item.amount)}</span>,
+                href: `/portfolio/${item.id}`,
+              }))} />
+            ) : (
+              <EmptyState icons={[Wallet]} title="Пока нет вложений" description="Здесь появятся сделки, в которые вы вложите деньги." />
+            )}
+          </Section>
+        </>
+      ) : (
+        <>
+          <PageHeader
+            title="Вложите в товар"
+            description={`Доходность до ${pct(maxRate)} годовых`}
+            action={<Button asChild><Link href="/login">Войти</Link></Button>}
+            secondaryAction={<Button asChild variant="secondary"><Link href="/register">Создать аккаунт</Link></Button>}
+          />
+          {stats && <Stat label="Выплат в срок" value={pct(stats.on_time_pct)} />}
+        </>
+      )}
+      <Section title="Куда вложить">
+        <List items={(pools.data?.items ?? []).map((pool) => ({
+          id: pool.key,
+          icon: CATEGORY_ICON[pool.key],
+          title: pool.title,
+          meta: `${pool.collecting_count} в сборе · ${pool.subtitle}`,
+          trailing: <span className="font-semibold tabular text-success">до {pct(pool.rate_max, 2)}</span>,
+          href: `/pools/${pool.key}`,
+        }))} />
+      </Section>
+      {collecting.length > 0 && (
+        <Section title="Идёт сбор" action={{ label: "Все сделки", href: "/deals" }}>
+          <List items={collecting.map((deal) => ({
+            id: String(deal.id),
+            icon: CATEGORY_ICON[deal.category],
+            title: deal.title,
+            meta: `Собрано ${pct(deal.collected_pct, 0)}${deal.days_left !== null ? ` · осталось ${deal.days_left} дн.` : ""}`,
+            trailing: <span className="font-semibold tabular text-success">{pct(deal.investor_rate, 2)}</span>,
+            href: `/deals/${deal.id}`,
+          }))} />
+        </Section>
+      )}
+    </Gate>
+  );
 }

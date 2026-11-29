@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
-import { GlassCard } from "@/components/viz/glass-card";
+import { EmptyState } from "@/components/kit/empty-state";
+import { Button } from "@/components/kit/tactile-button";
+import { Screen } from "@/components/screen";
 import { useTitle } from "@/lib/use-title";
 import type { Route } from "@/shims/router";
 import AccountAgentsPage from "@/app/account/agents/page";
@@ -36,14 +38,8 @@ export const routes: Route[] = [
 export function NotFoundPage() {
   useTitle("Не найдено");
   return (
-    <main className="flex flex-1 items-center px-4 pb-32">
-      <GlassCard className="flex w-full flex-col items-center gap-5 p-8 text-center">
-        <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-          <SearchX className="size-8" />
-        </div>
-        <h2 className="text-2xl font-semibold">Страница не найдена</h2>
-        <Link href="/" className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">На главную</Link>
-      </GlassCard>
-    </main>
+    <Screen>
+      <EmptyState icons={[SearchX]} title="Страница не найдена" description="Возможно, ссылка устарела или адрес введён с ошибкой." action={<Button asChild><Link href="/">На главную</Link></Button>} />
+    </Screen>
   );
 }

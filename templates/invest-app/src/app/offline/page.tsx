@@ -1,18 +1,14 @@
 "use client";
 
 import { CloudOff } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/kit/empty-state";
+import { Button } from "@/components/kit/tactile-button";
+import { Screen } from "@/components/screen";
 
 export default function OfflinePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-      <div className="flex size-24 items-center justify-center rounded-full bg-card">
-        <CloudOff className="size-12" />
-      </div>
-      <h1 className="text-3xl font-semibold">Нет сети</h1>
-      <Button className="h-14 w-full rounded-full text-base" onClick={() => window.location.reload()}>
-        Обновить
-      </Button>
-    </main>
+    <Screen nav={false}>
+      <EmptyState icons={[CloudOff]} title="Нет сети" description="Подключитесь к интернету и обновите страницу." action={<Button onClick={() => window.location.reload()}>Обновить</Button>} />
+    </Screen>
   );
 }

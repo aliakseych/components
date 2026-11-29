@@ -51,11 +51,7 @@ export const STATUS_LABEL: Record<DealStatus, string> = {
   completed: "Завершена",
 };
 
-export const STATUS_BADGE: Record<DealStatus, string> = {
-  collecting: "bg-blue-50 text-blue-700",
-  active: "bg-amber-50 text-amber-700",
-  completed: "bg-muted text-muted-foreground",
-};
+export const STATUS_TONE = { collecting: "info", active: "warning", completed: "neutral" } as const;
 
 export const CATEGORY_LABEL: Record<DealCategory, string> = {
   fuel: "Топливо",
@@ -66,10 +62,10 @@ export const CATEGORY_LABEL: Record<DealCategory, string> = {
 
 export const CATEGORY_ICON = { fuel: Fuel, agro: Sprout, food: Wheat, construction: Building2 };
 
-// Цвет пула/категории: фон плитки и цвет графика.
-export const CATEGORY_TONE: Record<DealCategory, { bg: string; fg: string; stroke: string }> = {
-  fuel: { bg: "bg-[oklch(0.92_0.07_60)]", fg: "text-[oklch(0.45_0.12_50)]", stroke: "stroke-[oklch(0.7_0.15_55)]" },
-  agro: { bg: "bg-lime", fg: "text-lime-foreground", stroke: "stroke-gain" },
-  food: { bg: "bg-accent", fg: "text-accent-foreground", stroke: "stroke-[oklch(0.6_0.14_300)]" },
-  construction: { bg: "bg-[oklch(0.9_0.05_230)]", fg: "text-[oklch(0.42_0.1_240)]", stroke: "stroke-[oklch(0.6_0.12_235)]" },
+// Category colour: tile background, text, stroke, bar and the chart variable.
+export const CATEGORY_TONE: Record<DealCategory, { bg: string; fg: string; stroke: string; bar: string; color: string }> = {
+  fuel: { bg: "bg-chart-3/20", fg: "text-foreground", stroke: "stroke-chart-3", bar: "bg-chart-3", color: "var(--chart-3)" },
+  agro: { bg: "bg-chart-1/20", fg: "text-foreground", stroke: "stroke-chart-1", bar: "bg-chart-1", color: "var(--chart-1)" },
+  food: { bg: "bg-chart-2/20", fg: "text-foreground", stroke: "stroke-chart-2", bar: "bg-chart-2", color: "var(--chart-2)" },
+  construction: { bg: "bg-chart-4/20", fg: "text-foreground", stroke: "stroke-chart-4", bar: "bg-chart-4", color: "var(--chart-4)" },
 };
