@@ -480,3 +480,23 @@ Transactional email templates.
 Complete ready-made pages such as status and product screens.
 
 - [Engineering Status](https://github.com/aliakseych/components/blob/main/components/pages/engineering-status/README.md): A public status page: regions banner, 90-day uptime strips per service, active incidents with update timelines, and a fortnight of incident history.
+
+## Kit
+
+Canonical product-UI building blocks; every product page composes these.
+
+- [Kit: App shell](https://github.com/aliakseych/components/blob/main/components/kit/app-shell/README.md): A grouped icon sidebar with muted group labels (sheet on mobile), an inset rounded-2xl panel with an 8px gap, and a sticky 56px header with a sidebar toggle at the left and tool buttons at the right.
+- [Kit: Status badge](https://github.com/aliakseych/components/blob/main/components/kit/badge-status/README.md): A small label that maps a status key to a success, warning, danger, info or neutral token colour.
+- [Kit: Confirm dialog](https://github.com/aliakseych/components/blob/main/components/kit/confirm-dialog/README.md): A destructive confirmation that states the exact consequence, with an optional sonner undo toast after confirming.
+- [Kit: Content card](https://github.com/aliakseych/components/blob/main/components/kit/content-card/README.md): A bordered p-6 card with an optional title and muted description header; shadow-sm lifts to shadow-md over 200ms when interactive.
+- [Kit: Empty state](https://github.com/aliakseych/components/blob/main/components/kit/empty-state/README.md): A fanning stack of three rotated icon tiles, a heading, one next-step sentence and one outline call to action.
+- [Kit: Error state](https://github.com/aliakseych/components/blob/main/components/kit/error-state/README.md): A danger-tinted block saying what failed and what to do, with one retry action.
+- [Kit: Filter bar](https://github.com/aliakseych/components/blob/main/components/kit/filter-bar/README.md): A search field and cascading selects with a disabled hint, and an Apply button that shows the result count.
+- [Kit: Form field](https://github.com/aliakseych/components/blob/main/components/kit/form-field/README.md): A label, a control, a hint and an error, wired together with ids and aria attributes.
+- [Kit: List row](https://github.com/aliakseych/components/blob/main/components/kit/list-row/README.md): Two-line rows with an optional leading icon, a right-side chip or value and dividers; rows are links or static, and enter with a 30ms stagger.
+- [Kit: Loading state](https://github.com/aliakseych/components/blob/main/components/kit/loading-state/README.md): Skeletons shaped like a kit list or card so the page does not jump when data arrives.
+- [Kit: Marketing shell](https://github.com/aliakseych/components/blob/main/components/kit/marketing-shell/README.md): A floating nav with one brand call to action, a centred content column and a footer.
+- [Kit: Page header](https://github.com/aliakseych/components/blob/main/components/kit/page-header/README.md): A title, one muted sentence, a primary and secondary action and an optional right-hand control, in plain, icon, centered or band variants.
+- [Kit: Section](https://github.com/aliakseych/components/blob/main/components/kit/section/README.md): A titled group with an optional description and an optional action link.
+- [Kit: Stat](https://github.com/aliakseych/components/blob/main/components/kit/stat/README.md): A label with an exact value and an optional success or danger delta, plus a ring-progress variant coloured by a status token.
+- [Kit: Tactile button](https://github.com/aliakseych/components/blob/main/components/kit/tactile-button/README.md): A tactile pill button: brand gradient with a raised bottom edge, secondary with a soft shadow, ghost and danger, pressing down 1px in 150ms.

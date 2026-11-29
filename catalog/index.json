@@ -479,6 +479,27 @@
       "components": [
         "pages/engineering-status"
       ]
+    },
+    "kit": {
+      "name": "Kit",
+      "description": "Canonical product-UI building blocks; every product page composes these",
+      "components": [
+        "kit/app-shell",
+        "kit/badge-status",
+        "kit/confirm-dialog",
+        "kit/content-card",
+        "kit/empty-state",
+        "kit/error-state",
+        "kit/filter-bar",
+        "kit/form-field",
+        "kit/list-row",
+        "kit/loading-state",
+        "kit/marketing-shell",
+        "kit/page-header",
+        "kit/section",
+        "kit/stat",
+        "kit/tactile-button"
+      ]
     }
   },
   "blocks": [
@@ -608,7 +629,7 @@
             "code/code-block/default",
             "code/snippet/default",
             "data-display/table/default",
-            "code/shadcn-code-block/default",
+            "code/code-block/default",
             "code/package-info/default",
             "code/schema-display/default"
           ]
@@ -680,6 +701,62 @@
           "description": "Choosing from a list",
           "options": [
             "forms/combobox/default"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-page",
+      "name": "App Page",
+      "summary": "A product page composed from kit parts. Choose one option for each slot.",
+      "category": "kit",
+      "slots": [
+        {
+          "id": "shell",
+          "label": "Shell",
+          "description": "The frame around the page",
+          "options": [
+            "kit/app-shell/default",
+            "kit/app-shell/team",
+            "kit/marketing-shell/default"
+          ]
+        },
+        {
+          "id": "header",
+          "label": "Header",
+          "description": "Title, one sentence and the primary action",
+          "options": [
+            "kit/page-header/default",
+            "kit/page-header/variants",
+            "kit/section/default",
+            "kit/tactile-button/default",
+            "kit/page-header/band"
+          ]
+        },
+        {
+          "id": "content",
+          "label": "Content",
+          "description": "What the page shows",
+          "options": [
+            "kit/list-row/default",
+            "kit/list-row/static",
+            "kit/stat/default",
+            "kit/content-card/default",
+            "kit/filter-bar/default",
+            "kit/form-field/default",
+            "kit/badge-status/default",
+            "kit/stat/ring"
+          ]
+        },
+        {
+          "id": "states",
+          "label": "States",
+          "description": "Empty, loading, error and confirmation",
+          "options": [
+            "kit/empty-state/default",
+            "kit/loading-state/default",
+            "kit/error-state/default",
+            "kit/confirm-dialog/default"
           ]
         }
       ]
@@ -820,7 +897,7 @@
           "description": "Reading code",
           "options": [
             "code/code-block/default",
-            "code/shadcn-code-block/default",
+            "code/code-block/default",
             "code/snippet/default"
           ]
         },
@@ -1293,7 +1370,7 @@
           "description": "The top row of numbers",
           "options": [
             "analytics/kpi-01/default",
-            "analytics/kpi-02/default",
+            "analytics/kpi-01/default",
             "analytics/kpi-03/default",
             "analytics/kpi-04/default",
             "analytics/kpi-05/default",
@@ -2213,6 +2290,7 @@
       "description": "Thresholds and incidents that need attention",
       "components": [
         "app-interface/cloudlet-toaster",
+        "kit/error-state",
         "operations/alerts-01",
         "operations/alerts-02",
         "operations/alerts-03",
@@ -2277,7 +2355,8 @@
         "app-interface/app-shell-01",
         "app-interface/app-shell-02",
         "app-interface/app-shell-03",
-        "app-interface/app-shell-04"
+        "app-interface/app-shell-04",
+        "kit/app-shell"
       ]
     },
     "ascii": {
@@ -2338,6 +2417,7 @@
       "description": "A small label or status marker",
       "components": [
         "data-display/pill",
+        "kit/badge-status",
         "marketing/night-cta"
       ]
     },
@@ -2372,7 +2452,9 @@
         "actions/button-group",
         "actions/dropdown-menu",
         "actions/magnetic-button",
-        "hero-page/beam-grid-hero"
+        "hero-page/beam-grid-hero",
+        "kit/confirm-dialog",
+        "kit/tactile-button"
       ]
     },
     "calendar": {
@@ -2402,6 +2484,8 @@
       "components": [
         "actions/button",
         "actions/magnetic-button",
+        "kit/empty-state",
+        "kit/tactile-button",
         "marketing/hills-footer",
         "marketing/night-cta",
         "marketing/phone-split-feature",
@@ -2415,6 +2499,8 @@
         "code/package-info",
         "data-display/folder-card",
         "hero-page/scroll-morph-hero",
+        "kit/content-card",
+        "kit/loading-state",
         "marketing/bento-grid",
         "marketing/channel-advantages",
         "marketing/chat-testimonials",
@@ -2570,6 +2656,8 @@
       "components": [
         "ai-chat/call-chip",
         "data-display/pill",
+        "kit/badge-status",
+        "kit/list-row",
         "marketing/inline-image-headline",
         "messaging/bubble"
       ]
@@ -2793,6 +2881,7 @@
         "dashboard/states-02",
         "dashboard/states-03",
         "dashboard/states-04",
+        "kit/empty-state",
         "workspace/error-pages-01",
         "workspace/error-pages-02",
         "workspace/error-pages-03",
@@ -2803,6 +2892,7 @@
     "error page": {
       "description": "A whole-page error state",
       "components": [
+        "kit/error-state",
         "workspace/error-pages-01",
         "workspace/error-pages-02",
         "workspace/error-pages-03",
@@ -2817,6 +2907,7 @@
         "analytics/feedback-02",
         "analytics/feedback-03",
         "analytics/feedback-04",
+        "kit/confirm-dialog",
         "marketing/chat-testimonials",
         "marketing/testimonial-globe"
       ]
@@ -2879,6 +2970,7 @@
         "forms/forms-06",
         "forms/forms-07",
         "forms/forms-08",
+        "kit/form-field",
         "marketing/dithered-footer",
         "marketing/waitlist-split",
         "media/image-crop",
@@ -2969,6 +3061,8 @@
         "hero-page/beam-grid-hero",
         "hero-page/decrypted-text",
         "hero-page/prism-hero",
+        "kit/page-header",
+        "kit/section",
         "marketing/faq-stack",
         "marketing/sky-footer"
       ]
@@ -3027,7 +3121,8 @@
       "components": [
         "ai-chat/call-chip",
         "ai-chat/lattice-loader",
-        "hero-page/halftone-mark"
+        "hero-page/halftone-mark",
+        "kit/empty-state"
       ]
     },
     "image": {
@@ -3053,7 +3148,8 @@
         "forms/forms-05",
         "forms/forms-06",
         "forms/forms-07",
-        "forms/forms-08"
+        "forms/forms-08",
+        "kit/form-field"
       ]
     },
     "insights": {
@@ -3128,7 +3224,8 @@
         "dashboard/dashboard-02",
         "dashboard/dashboard-03",
         "dashboard/dashboard-04",
-        "dashboard/dashboard-05"
+        "dashboard/dashboard-05",
+        "kit/stat"
       ]
     },
     "landing page": {
@@ -3139,6 +3236,7 @@
         "hero-page/chapter-rail",
         "hero-page/phone-scroll-hero",
         "hero-page/scroll-morph-hero",
+        "kit/marketing-shell",
         "marketing/bento-grid",
         "marketing/channel-advantages",
         "marketing/chat-testimonials",
@@ -3202,6 +3300,9 @@
         "data-display/data-table-06",
         "data-display/org-tree",
         "data-display/table",
+        "kit/filter-bar",
+        "kit/list-row",
+        "kit/loading-state",
         "marketing/changelog",
         "marketing/faq-stack",
         "planning/checklist-01",
@@ -3241,7 +3342,8 @@
         "dashboard/states-01",
         "dashboard/states-02",
         "dashboard/states-03",
-        "dashboard/states-04"
+        "dashboard/states-04",
+        "kit/loading-state"
       ]
     },
     "logo": {
@@ -3279,6 +3381,7 @@
         "email/email-06",
         "email/email-07",
         "hero-page/chapter-rail",
+        "kit/marketing-shell",
         "marketing/bento-grid",
         "marketing/changelog",
         "marketing/channel-advantages",
@@ -3352,6 +3455,7 @@
         "analytics/metric-list-02",
         "analytics/metric-list-03",
         "analytics/metric-list-04",
+        "kit/stat",
         "marketing/stats-showcase"
       ]
     },
@@ -3376,6 +3480,8 @@
         "dashboard/page-header-04",
         "hero-page/chapter-rail",
         "hero-page/prism-hero",
+        "kit/app-shell",
+        "kit/marketing-shell",
         "marketing/pill-navbar",
         "marketing/product-navbar",
         "marketing/scroll-pill-header",
@@ -3424,6 +3530,7 @@
         "app-interface/drawer",
         "app-interface/floating-menu",
         "app-interface/glimpse",
+        "kit/confirm-dialog",
         "marketing/product-rail"
       ]
     },
@@ -3438,6 +3545,8 @@
         "dashboard/page-header-02",
         "dashboard/page-header-03",
         "dashboard/page-header-04",
+        "kit/page-header",
+        "kit/section",
         "pages/engineering-status"
       ]
     },
@@ -3630,7 +3739,8 @@
         "app-interface/command-menu-01",
         "app-interface/command-menu-02",
         "forms/cascader",
-        "forms/combobox"
+        "forms/combobox",
+        "kit/filter-bar"
       ]
     },
     "security": {
@@ -3657,7 +3767,8 @@
         "forms/forms-05",
         "forms/forms-06",
         "forms/forms-07",
-        "forms/forms-08"
+        "forms/forms-08",
+        "kit/filter-bar"
       ]
     },
     "settings": {
@@ -3692,7 +3803,8 @@
         "app-interface/app-shell-02",
         "app-interface/app-shell-03",
         "app-interface/app-shell-04",
-        "app-interface/sidebar-glass"
+        "app-interface/sidebar-glass",
+        "kit/app-shell"
       ]
     },
     "sortable": {
@@ -3808,6 +3920,7 @@
         "business/pipeline-02",
         "business/pipeline-03",
         "business/pipeline-04",
+        "kit/stat",
         "marketing/stats-band",
         "marketing/stats-showcase",
         "operations/deployments-01",
@@ -3833,6 +3946,7 @@
         "code/notebook-cell",
         "code/package-info",
         "data-display/pill",
+        "kit/badge-status",
         "messaging/marker",
         "operations/alerts-01",
         "operations/alerts-02",
@@ -4063,6 +4177,7 @@
       ],
       "source": "kolly.ai (layout, spacing, type and motion reference); copy, brand, school logos and imagery replaced with neutral placeholders",
       "status": "experimental",
+      "brandCopy": true,
       "previews": [
         "templates/admissions-landing/previews/home.mobile.dark.png",
         "templates/admissions-landing/previews/home.mobile.light.png",
@@ -4232,6 +4347,7 @@
       ],
       "source": "own.uz/en (layout, spacing and motion reference); brand, copy, logos and imagery replaced with neutral placeholders",
       "status": "experimental",
+      "brandCopy": true,
       "previews": [
         "templates/merchant-platform-landing/previews/consent.mobile.dark.png",
         "templates/merchant-platform-landing/previews/consent.mobile.light.png",
@@ -4285,6 +4401,7 @@
       ],
       "source": "moonin.ai (layout, spacing and motion reference); copy, brand and imagery replaced with neutral placeholders",
       "status": "experimental",
+      "brandCopy": true,
       "previews": [
         "templates/ops-landing/previews/home.mobile.dark.png",
         "templates/ops-landing/previews/home.mobile.light.png",
@@ -4343,6 +4460,7 @@
       ],
       "source": "Owner's own Uzbek tour-operator site; brand, logo, contacts, staff and legal documents replaced with neutral placeholders",
       "status": "experimental",
+      "brandCopy": true,
       "previews": [
         "templates/silk-road-tours-landing/previews/home.mobile.dark.png",
         "templates/silk-road-tours-landing/previews/home.mobile.light.png",
@@ -4408,6 +4526,21 @@
           "id": "profile",
           "title": "Profile",
           "path": "/chats/mia/info"
+        },
+        {
+          "id": "empty-chat",
+          "title": "Empty chat",
+          "path": "/chats/priya"
+        },
+        {
+          "id": "channel",
+          "title": "Read-only channel",
+          "path": "/chats/news"
+        },
+        {
+          "id": "loading",
+          "title": "Loading",
+          "path": "/?state=loading"
         },
         {
           "id": "settings",
@@ -7789,6 +7922,7 @@
       "shadcn": [],
       "source": "yairatour",
       "status": "stable",
+      "brandCopy": true,
       "demos": [
         "default",
         "dense",
@@ -7877,7 +8011,8 @@
       ],
       "install": "@dashboardblocks/kpi-02",
       "source": "dashboardblocks",
-      "status": "stable",
+      "status": "deprecated",
+      "replacedBy": "analytics/kpi-01",
       "demos": [
         "default"
       ],
@@ -10866,7 +11001,6 @@
         "@radix-ui/react-use-controllable-state",
         "@shikijs/transformers",
         "lucide-react",
-        "react-icons",
         "shiki"
       ],
       "shadcn": [
@@ -11077,7 +11211,8 @@
         "button"
       ],
       "source": "shadcn/ui",
-      "status": "stable",
+      "status": "deprecated",
+      "replacedBy": "code/code-block",
       "demos": [
         "default"
       ],
@@ -13189,7 +13324,7 @@
         "Pinned scrolling would fight a nested scroll container"
       ],
       "dependencies": [
-        "gsap"
+        "motion"
       ],
       "source": "https://github.com/Meerzus/cloudlet (apps/site chapters, Life of a notification)",
       "status": "experimental",
@@ -13207,10 +13342,7 @@
         "components/hero-page/chapter-rail/previews/static-sequence.desktop.light.png",
         "components/hero-page/chapter-rail/previews/static-sequence.mobile.dark.png",
         "components/hero-page/chapter-rail/previews/static-sequence.mobile.light.png",
-        "components/hero-page/chapter-rail/previews/story.desktop.dark.png",
-        "components/hero-page/chapter-rail/previews/story.desktop.light.png",
-        "components/hero-page/chapter-rail/previews/story.mobile.dark.png",
-        "components/hero-page/chapter-rail/previews/story.mobile.light.png"
+        "components/hero-page/chapter-rail/previews/story.desktop.light.png"
       ]
     },
     {
@@ -13371,6 +13503,7 @@
       "shadcn": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "custom-screen",
         "default"
@@ -13471,6 +13604,572 @@
         "components/hero-page/scroll-morph-hero/previews/default.desktop.light.png",
         "components/hero-page/scroll-morph-hero/previews/default.mobile.dark.png",
         "components/hero-page/scroll-morph-hero/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/app-shell",
+      "category": "kit",
+      "slug": "app-shell",
+      "path": "components/kit/app-shell",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: App shell",
+      "summary": "A grouped icon sidebar with muted group labels (sheet on mobile), an inset rounded-2xl panel with an 8px gap, and a sticky 56px header with a sidebar toggle at the left and tool buttons at the right.",
+      "tags": [
+        "app shell",
+        "sidebar",
+        "navigation"
+      ],
+      "useWhen": [
+        "The frame around every signed-in product page"
+      ],
+      "avoidWhen": [
+        "Marketing pages, where kit/marketing-shell fits better",
+        "Dashboards needing the dashboardblocks sidebar, where app-interface/app-shell-01 fits better"
+      ],
+      "shadcn": [
+        "avatar",
+        "sheet"
+      ],
+      "composes": [
+        "kit/page-header",
+        "kit/section",
+        "kit/list-row",
+        "kit/badge-status",
+        "kit/tactile-button"
+      ],
+      "demos": [
+        "default",
+        "team"
+      ],
+      "previews": [
+        "components/kit/app-shell/previews/default.desktop.dark.png",
+        "components/kit/app-shell/previews/default.desktop.light.png",
+        "components/kit/app-shell/previews/default.mobile.dark.png",
+        "components/kit/app-shell/previews/default.mobile.light.png",
+        "components/kit/app-shell/previews/team.desktop.dark.png",
+        "components/kit/app-shell/previews/team.desktop.light.png",
+        "components/kit/app-shell/previews/team.mobile.dark.png",
+        "components/kit/app-shell/previews/team.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/badge-status",
+      "category": "kit",
+      "slug": "badge-status",
+      "path": "components/kit/badge-status",
+      "dependencies": [],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Status badge",
+      "summary": "A small label that maps a status key to a success, warning, danger, info or neutral token colour.",
+      "tags": [
+        "badge",
+        "status",
+        "chip"
+      ],
+      "useWhen": [
+        "Row or card status such as paid, pending or failed",
+        "Any status that needs one colour mapping across the product"
+      ],
+      "avoidWhen": [
+        "Counts or removable filters, where a plain chip fits better"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/badge-status/previews/default.desktop.dark.png",
+        "components/kit/badge-status/previews/default.desktop.light.png",
+        "components/kit/badge-status/previews/default.mobile.dark.png",
+        "components/kit/badge-status/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/confirm-dialog",
+      "category": "kit",
+      "slug": "confirm-dialog",
+      "path": "components/kit/confirm-dialog",
+      "dependencies": [
+        "sonner"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Confirm dialog",
+      "summary": "A destructive confirmation that states the exact consequence, with an optional sonner undo toast after confirming.",
+      "tags": [
+        "overlay",
+        "button",
+        "feedback"
+      ],
+      "useWhen": [
+        "Deleting or removing something that is hard to restore"
+      ],
+      "avoidWhen": [
+        "Reversible actions, where an undo toast alone fits better"
+      ],
+      "shadcn": [
+        "dialog"
+      ],
+      "composes": [
+        "kit/tactile-button"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/confirm-dialog/previews/default.desktop.dark.png",
+        "components/kit/confirm-dialog/previews/default.desktop.light.png",
+        "components/kit/confirm-dialog/previews/default.mobile.dark.png",
+        "components/kit/confirm-dialog/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/content-card",
+      "category": "kit",
+      "slug": "content-card",
+      "path": "components/kit/content-card",
+      "dependencies": [],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Content card",
+      "summary": "A bordered p-6 card with an optional title and muted description header; shadow-sm lifts to shadow-md over 200ms when interactive.",
+      "tags": [
+        "cards"
+      ],
+      "useWhen": [
+        "Grouping a piece of content on a page",
+        "A card that links to a detail view"
+      ],
+      "avoidWhen": [
+        "Rows in a long list, where kit/list-row fits better"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/content-card/previews/default.desktop.dark.png",
+        "components/kit/content-card/previews/default.desktop.light.png",
+        "components/kit/content-card/previews/default.mobile.dark.png",
+        "components/kit/content-card/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/empty-state",
+      "category": "kit",
+      "slug": "empty-state",
+      "path": "components/kit/empty-state",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Empty state",
+      "summary": "A fanning stack of three rotated icon tiles, a heading, one next-step sentence and one outline call to action.",
+      "tags": [
+        "empty state",
+        "call to action",
+        "icon"
+      ],
+      "useWhen": [
+        "A list, table or page with no records yet",
+        "A filter that returns nothing"
+      ],
+      "avoidWhen": [
+        "Failures, where kit/error-state fits better"
+      ],
+      "composes": [
+        "kit/tactile-button",
+        "kit/content-card"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/empty-state/previews/default.desktop.dark.png",
+        "components/kit/empty-state/previews/default.desktop.light.png",
+        "components/kit/empty-state/previews/default.mobile.dark.png",
+        "components/kit/empty-state/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/error-state",
+      "category": "kit",
+      "slug": "error-state",
+      "path": "components/kit/error-state",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Error state",
+      "summary": "A danger-tinted block saying what failed and what to do, with one retry action.",
+      "tags": [
+        "error page",
+        "alerts"
+      ],
+      "useWhen": [
+        "A list or page failed to load"
+      ],
+      "avoidWhen": [
+        "Field validation, where kit/form-field error text fits better",
+        "Nothing to show yet, where kit/empty-state fits better"
+      ],
+      "shadcn": [],
+      "composes": [
+        "kit/tactile-button"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/error-state/previews/default.desktop.dark.png",
+        "components/kit/error-state/previews/default.desktop.light.png",
+        "components/kit/error-state/previews/default.mobile.dark.png",
+        "components/kit/error-state/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/filter-bar",
+      "category": "kit",
+      "slug": "filter-bar",
+      "path": "components/kit/filter-bar",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Filter bar",
+      "summary": "A search field and cascading selects with a disabled hint, and an Apply button that shows the result count.",
+      "tags": [
+        "search",
+        "select",
+        "list"
+      ],
+      "useWhen": [
+        "Filtering a list or table by search and dependent categories"
+      ],
+      "avoidWhen": [
+        "A single search box, where an input alone fits better"
+      ],
+      "shadcn": [
+        "input",
+        "select"
+      ],
+      "composes": [
+        "kit/tactile-button"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/filter-bar/previews/default.desktop.dark.png",
+        "components/kit/filter-bar/previews/default.desktop.light.png",
+        "components/kit/filter-bar/previews/default.mobile.dark.png",
+        "components/kit/filter-bar/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/form-field",
+      "category": "kit",
+      "slug": "form-field",
+      "path": "components/kit/form-field",
+      "dependencies": [],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Form field",
+      "summary": "A label, a control, a hint and an error, wired together with ids and aria attributes.",
+      "tags": [
+        "form",
+        "input"
+      ],
+      "useWhen": [
+        "Every labelled input, select or textarea in a form"
+      ],
+      "avoidWhen": [
+        "Inline search boxes, where kit/filter-bar fits better"
+      ],
+      "shadcn": [
+        "input"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/form-field/previews/default.desktop.dark.png",
+        "components/kit/form-field/previews/default.desktop.light.png",
+        "components/kit/form-field/previews/default.mobile.dark.png",
+        "components/kit/form-field/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/list-row",
+      "category": "kit",
+      "slug": "list-row",
+      "path": "components/kit/list-row",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: List row",
+      "summary": "Two-line rows with an optional leading icon, a right-side chip or value and dividers; rows are links or static, and enter with a 30ms stagger.",
+      "tags": [
+        "list",
+        "chip"
+      ],
+      "useWhen": [
+        "Records the user scans and opens",
+        "Key-value style summaries in static rows"
+      ],
+      "avoidWhen": [
+        "Many columns to compare, where a table fits better"
+      ],
+      "composes": [
+        "kit/badge-status"
+      ],
+      "demos": [
+        "default",
+        "static"
+      ],
+      "previews": [
+        "components/kit/list-row/previews/default.desktop.dark.png",
+        "components/kit/list-row/previews/default.desktop.light.png",
+        "components/kit/list-row/previews/default.mobile.dark.png",
+        "components/kit/list-row/previews/default.mobile.light.png",
+        "components/kit/list-row/previews/static.desktop.dark.png",
+        "components/kit/list-row/previews/static.desktop.light.png",
+        "components/kit/list-row/previews/static.mobile.dark.png",
+        "components/kit/list-row/previews/static.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/loading-state",
+      "category": "kit",
+      "slug": "loading-state",
+      "path": "components/kit/loading-state",
+      "dependencies": [],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Loading state",
+      "summary": "Skeletons shaped like a kit list or card so the page does not jump when data arrives.",
+      "tags": [
+        "loading",
+        "list",
+        "cards"
+      ],
+      "useWhen": [
+        "Data is fetching for a list or card grid"
+      ],
+      "avoidWhen": [
+        "A single button action, where a spinner fits better"
+      ],
+      "shadcn": [
+        "skeleton"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/loading-state/previews/default.desktop.dark.png",
+        "components/kit/loading-state/previews/default.desktop.light.png",
+        "components/kit/loading-state/previews/default.mobile.dark.png",
+        "components/kit/loading-state/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/marketing-shell",
+      "category": "kit",
+      "slug": "marketing-shell",
+      "path": "components/kit/marketing-shell",
+      "dependencies": [],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Marketing shell",
+      "summary": "A floating nav with one brand call to action, a centred content column and a footer.",
+      "tags": [
+        "marketing",
+        "landing page",
+        "navigation"
+      ],
+      "useWhen": [
+        "Public pages around a product: home, pricing, docs index"
+      ],
+      "avoidWhen": [
+        "Signed-in pages, where kit/app-shell fits better"
+      ],
+      "shadcn": [],
+      "composes": [
+        "kit/page-header",
+        "kit/tactile-button"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/marketing-shell/previews/default.desktop.dark.png",
+        "components/kit/marketing-shell/previews/default.desktop.light.png",
+        "components/kit/marketing-shell/previews/default.mobile.dark.png",
+        "components/kit/marketing-shell/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/page-header",
+      "category": "kit",
+      "slug": "page-header",
+      "path": "components/kit/page-header",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Page header",
+      "summary": "A title, one muted sentence, a primary and secondary action and an optional right-hand control, in plain, icon, centered or band variants.",
+      "tags": [
+        "page header",
+        "heading"
+      ],
+      "useWhen": [
+        "The top of every product page",
+        "A centred intro on an onboarding or landing screen"
+      ],
+      "avoidWhen": [
+        "Marketing hero sections, where hero-page fits better"
+      ],
+      "composes": [
+        "kit/tactile-button"
+      ],
+      "shadcn": [],
+      "demos": [
+        "band",
+        "default",
+        "variants"
+      ],
+      "previews": [
+        "components/kit/page-header/previews/band.desktop.dark.png",
+        "components/kit/page-header/previews/band.desktop.light.png",
+        "components/kit/page-header/previews/band.mobile.dark.png",
+        "components/kit/page-header/previews/band.mobile.light.png",
+        "components/kit/page-header/previews/default.desktop.dark.png",
+        "components/kit/page-header/previews/default.desktop.light.png",
+        "components/kit/page-header/previews/default.mobile.dark.png",
+        "components/kit/page-header/previews/default.mobile.light.png",
+        "components/kit/page-header/previews/variants.desktop.dark.png",
+        "components/kit/page-header/previews/variants.desktop.light.png",
+        "components/kit/page-header/previews/variants.mobile.dark.png",
+        "components/kit/page-header/previews/variants.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/section",
+      "category": "kit",
+      "slug": "section",
+      "path": "components/kit/section",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Section",
+      "summary": "A titled group with an optional description and an optional action link.",
+      "tags": [
+        "heading",
+        "page header"
+      ],
+      "useWhen": [
+        "Splitting a page into labelled groups"
+      ],
+      "avoidWhen": [
+        "The page title, where kit/page-header fits better"
+      ],
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/section/previews/default.desktop.dark.png",
+        "components/kit/section/previews/default.desktop.light.png",
+        "components/kit/section/previews/default.mobile.dark.png",
+        "components/kit/section/previews/default.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/stat",
+      "category": "kit",
+      "slug": "stat",
+      "path": "components/kit/stat",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "name": "Kit: Stat",
+      "summary": "A label with an exact value and an optional success or danger delta, plus a ring-progress variant coloured by a status token.",
+      "tags": [
+        "stats",
+        "kpi",
+        "metrics"
+      ],
+      "useWhen": [
+        "Headline numbers at the top of a page",
+        "Summary counts per record"
+      ],
+      "avoidWhen": [
+        "Trends over time, where a chart in data-display fits better"
+      ],
+      "composes": [
+        "kit/content-card"
+      ],
+      "demos": [
+        "default",
+        "ring"
+      ],
+      "previews": [
+        "components/kit/stat/previews/default.desktop.dark.png",
+        "components/kit/stat/previews/default.desktop.light.png",
+        "components/kit/stat/previews/default.mobile.dark.png",
+        "components/kit/stat/previews/default.mobile.light.png",
+        "components/kit/stat/previews/ring.desktop.dark.png",
+        "components/kit/stat/previews/ring.desktop.light.png",
+        "components/kit/stat/previews/ring.mobile.dark.png",
+        "components/kit/stat/previews/ring.mobile.light.png"
+      ]
+    },
+    {
+      "id": "kit/tactile-button",
+      "category": "kit",
+      "slug": "tactile-button",
+      "path": "components/kit/tactile-button",
+      "name": "Kit: Tactile button",
+      "summary": "A tactile pill button: brand gradient with a raised bottom edge, secondary with a soft shadow, ghost and danger, pressing down 1px in 150ms.",
+      "tags": [
+        "button",
+        "call to action"
+      ],
+      "useWhen": [
+        "Every action in a kit page: primary, secondary, ghost and destructive"
+      ],
+      "avoidWhen": [
+        "Dense toolbars needing shadcn icon-xs buttons, where actions/ buttons fit better"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "source": "practicesat anatomy, generalised",
+      "status": "experimental",
+      "demos": [
+        "default"
+      ],
+      "previews": [
+        "components/kit/tactile-button/previews/default.desktop.dark.png",
+        "components/kit/tactile-button/previews/default.desktop.light.png",
+        "components/kit/tactile-button/previews/default.mobile.dark.png",
+        "components/kit/tactile-button/previews/default.mobile.light.png"
       ]
     },
     {
@@ -13587,6 +14286,7 @@
       "shadcn": [],
       "source": "own.uz (layout and motion reproduced, neutral brand)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -13622,6 +14322,7 @@
       "dependencies": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -13659,6 +14360,7 @@
       "shadcn": [],
       "source": "own.uz (layout and motion reproduced, neutral brand)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -13774,6 +14476,7 @@
       "dependencies": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -13930,6 +14633,7 @@
       "dependencies": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -13965,6 +14669,7 @@
       "dependencies": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default",
         "no-blur"
@@ -14046,6 +14751,7 @@
       ],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -14093,6 +14799,7 @@
       ],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -14130,6 +14837,7 @@
       "shadcn": [],
       "source": "own.uz (layout and motion reproduced, neutral brand)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -14166,6 +14874,7 @@
       ],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
@@ -14204,6 +14913,7 @@
       ],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default",
         "reversed"
@@ -14468,6 +15178,7 @@
       "dependencies": [],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default",
         "pill"
@@ -14510,6 +15221,7 @@
       ],
       "source": "moonin.ai (layout and motion reference)",
       "status": "experimental",
+      "brandCopy": true,
       "demos": [
         "default"
       ],
