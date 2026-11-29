@@ -1,0 +1,19 @@
+{
+  "name": "Kit: Tactile button",
+  "summary": "A tactile pill button: brand gradient with a raised bottom edge, secondary with a soft shadow, ghost and danger, pressing down 1px in 150ms.",
+  "tags": [
+    "button",
+    "call to action"
+  ],
+  "useWhen": [
+    "Every action in a kit page: primary, secondary, ghost and destructive"
+  ],
+  "avoidWhen": [
+    "Dense toolbars needing shadcn icon-xs buttons, where actions/ buttons fit better"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental"
+}

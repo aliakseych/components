@@ -1,0 +1,17 @@
+{
+  "dependencies": [],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Content card",
+  "summary": "A bordered p-6 card with an optional title and muted description header; shadow-sm lifts to shadow-md over 200ms when interactive.",
+  "tags": [
+    "cards"
+  ],
+  "useWhen": [
+    "Grouping a piece of content on a page",
+    "A card that links to a detail view"
+  ],
+  "avoidWhen": [
+    "Rows in a long list, where kit/list-row fits better"
+  ]
+}

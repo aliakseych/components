@@ -22,5 +22,6 @@
     "button"
   ],
   "source": "shadcn/ui",
-  "status": "stable"
+  "status": "deprecated",
+  "replacedBy": "code/code-block"
 }

@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Status badge",
+  "summary": "A small label that maps a status key to a success, warning, danger, info or neutral token colour.",
+  "tags": [
+    "badge",
+    "status",
+    "chip"
+  ],
+  "useWhen": [
+    "Row or card status such as paid, pending or failed",
+    "Any status that needs one colour mapping across the product"
+  ],
+  "avoidWhen": [
+    "Counts or removable filters, where a plain chip fits better"
+  ]
+}

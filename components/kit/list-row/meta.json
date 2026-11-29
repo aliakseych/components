@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: List row",
+  "summary": "Two-line rows with an optional leading icon, a right-side chip or value and dividers; rows are links or static, and enter with a 30ms stagger.",
+  "tags": [
+    "list",
+    "chip"
+  ],
+  "useWhen": [
+    "Records the user scans and opens",
+    "Key-value style summaries in static rows"
+  ],
+  "avoidWhen": [
+    "Many columns to compare, where a table fits better"
+  ],
+  "composes": [
+    "kit/badge-status"
+  ]
+}

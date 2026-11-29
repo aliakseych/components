@@ -1,0 +1,19 @@
+{
+  "dependencies": [
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Section",
+  "summary": "A titled group with an optional description and an optional action link.",
+  "tags": [
+    "heading",
+    "page header"
+  ],
+  "useWhen": [
+    "Splitting a page into labelled groups"
+  ],
+  "avoidWhen": [
+    "The page title, where kit/page-header fits better"
+  ]
+}

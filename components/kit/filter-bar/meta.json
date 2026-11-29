@@ -1,0 +1,27 @@
+{
+  "dependencies": [
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Filter bar",
+  "summary": "A search field and cascading selects with a disabled hint, and an Apply button that shows the result count.",
+  "tags": [
+    "search",
+    "select",
+    "list"
+  ],
+  "useWhen": [
+    "Filtering a list or table by search and dependent categories"
+  ],
+  "avoidWhen": [
+    "A single search box, where an input alone fits better"
+  ],
+  "shadcn": [
+    "input",
+    "select"
+  ],
+  "composes": [
+    "kit/tactile-button"
+  ]
+}

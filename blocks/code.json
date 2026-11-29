@@ -9,7 +9,7 @@
       "description": "Reading code",
       "options": [
         "code/code-block/default",
-        "code/shadcn-code-block/default",
+        "code/code-block/default",
         "code/snippet/default"
       ]
     },

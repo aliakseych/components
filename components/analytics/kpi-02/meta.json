@@ -20,5 +20,6 @@
   ],
   "install": "@dashboardblocks/kpi-02",
   "source": "dashboardblocks",
-  "status": "stable"
+  "status": "deprecated",
+  "replacedBy": "analytics/kpi-01"
 }

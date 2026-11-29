@@ -74,5 +74,9 @@
   "pages": {
     "name": "Pages",
     "description": "Complete ready-made pages such as status and product screens"
+  },
+  "kit": {
+    "name": "Kit",
+    "description": "Canonical product-UI building blocks; every product page composes these"
   }
 }

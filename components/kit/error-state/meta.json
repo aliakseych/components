@@ -1,0 +1,24 @@
+{
+  "dependencies": [
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Error state",
+  "summary": "A danger-tinted block saying what failed and what to do, with one retry action.",
+  "tags": [
+    "error page",
+    "alerts"
+  ],
+  "useWhen": [
+    "A list or page failed to load"
+  ],
+  "avoidWhen": [
+    "Field validation, where kit/form-field error text fits better",
+    "Nothing to show yet, where kit/empty-state fits better"
+  ],
+  "shadcn": [],
+  "composes": [
+    "kit/tactile-button"
+  ]
+}

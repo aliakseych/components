@@ -1,0 +1,20 @@
+{
+  "dependencies": [],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Form field",
+  "summary": "A label, a control, a hint and an error, wired together with ids and aria attributes.",
+  "tags": [
+    "form",
+    "input"
+  ],
+  "useWhen": [
+    "Every labelled input, select or textarea in a form"
+  ],
+  "avoidWhen": [
+    "Inline search boxes, where kit/filter-bar fits better"
+  ],
+  "shadcn": [
+    "input"
+  ]
+}

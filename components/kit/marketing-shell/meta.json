@@ -1,0 +1,23 @@
+{
+  "dependencies": [],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Marketing shell",
+  "summary": "A floating nav with one brand call to action, a centred content column and a footer.",
+  "tags": [
+    "marketing",
+    "landing page",
+    "navigation"
+  ],
+  "useWhen": [
+    "Public pages around a product: home, pricing, docs index"
+  ],
+  "avoidWhen": [
+    "Signed-in pages, where kit/app-shell fits better"
+  ],
+  "shadcn": [],
+  "composes": [
+    "kit/page-header",
+    "kit/tactile-button"
+  ]
+}

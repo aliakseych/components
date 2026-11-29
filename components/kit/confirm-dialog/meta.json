@@ -1,0 +1,26 @@
+{
+  "dependencies": [
+    "sonner"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Confirm dialog",
+  "summary": "A destructive confirmation that states the exact consequence, with an optional sonner undo toast after confirming.",
+  "tags": [
+    "overlay",
+    "button",
+    "feedback"
+  ],
+  "useWhen": [
+    "Deleting or removing something that is hard to restore"
+  ],
+  "avoidWhen": [
+    "Reversible actions, where an undo toast alone fits better"
+  ],
+  "shadcn": [
+    "dialog"
+  ],
+  "composes": [
+    "kit/tactile-button"
+  ]
+}

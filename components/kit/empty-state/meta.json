@@ -1,0 +1,26 @@
+{
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Empty state",
+  "summary": "A fanning stack of three rotated icon tiles, a heading, one next-step sentence and one outline call to action.",
+  "tags": [
+    "empty state",
+    "call to action",
+    "icon"
+  ],
+  "useWhen": [
+    "A list, table or page with no records yet",
+    "A filter that returns nothing"
+  ],
+  "avoidWhen": [
+    "Failures, where kit/error-state fits better"
+  ],
+  "composes": [
+    "kit/tactile-button",
+    "kit/content-card"
+  ]
+}

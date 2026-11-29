@@ -1,0 +1,55 @@
+{
+  "name": "App Page",
+  "summary": "A product page composed from kit parts. Choose one option for each slot.",
+  "category": "kit",
+  "slots": [
+    {
+      "id": "shell",
+      "label": "Shell",
+      "description": "The frame around the page",
+      "options": [
+        "kit/app-shell/default",
+        "kit/app-shell/team",
+        "kit/marketing-shell/default"
+      ]
+    },
+    {
+      "id": "header",
+      "label": "Header",
+      "description": "Title, one sentence and the primary action",
+      "options": [
+        "kit/page-header/default",
+        "kit/page-header/variants",
+        "kit/section/default",
+        "kit/tactile-button/default",
+        "kit/page-header/band"
+      ]
+    },
+    {
+      "id": "content",
+      "label": "Content",
+      "description": "What the page shows",
+      "options": [
+        "kit/list-row/default",
+        "kit/list-row/static",
+        "kit/stat/default",
+        "kit/content-card/default",
+        "kit/filter-bar/default",
+        "kit/form-field/default",
+        "kit/badge-status/default",
+        "kit/stat/ring"
+      ]
+    },
+    {
+      "id": "states",
+      "label": "States",
+      "description": "Empty, loading, error and confirmation",
+      "options": [
+        "kit/empty-state/default",
+        "kit/loading-state/default",
+        "kit/error-state/default",
+        "kit/confirm-dialog/default"
+      ]
+    }
+  ]
+}

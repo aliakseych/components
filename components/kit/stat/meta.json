@@ -1,0 +1,25 @@
+{
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Stat",
+  "summary": "A label with an exact value and an optional success or danger delta, plus a ring-progress variant coloured by a status token.",
+  "tags": [
+    "stats",
+    "kpi",
+    "metrics"
+  ],
+  "useWhen": [
+    "Headline numbers at the top of a page",
+    "Summary counts per record"
+  ],
+  "avoidWhen": [
+    "Trends over time, where a chart in data-display fits better"
+  ],
+  "composes": [
+    "kit/content-card"
+  ]
+}

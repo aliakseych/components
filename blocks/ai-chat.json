@@ -57,7 +57,7 @@
         "code/code-block/default",
         "code/snippet/default",
         "data-display/table/default",
-        "code/shadcn-code-block/default",
+        "code/code-block/default",
         "code/package-info/default",
         "code/schema-display/default"
       ]

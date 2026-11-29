@@ -36,7 +36,7 @@
       "description": "The top row of numbers",
       "options": [
         "analytics/kpi-01/default",
-        "analytics/kpi-02/default",
+        "analytics/kpi-01/default",
         "analytics/kpi-03/default",
         "analytics/kpi-04/default",
         "analytics/kpi-05/default",

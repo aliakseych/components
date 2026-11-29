@@ -1,0 +1,32 @@
+{
+  "dependencies": [
+    "lucide-react"
+  ],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: App shell",
+  "summary": "A grouped icon sidebar with muted group labels (sheet on mobile), an inset rounded-2xl panel with an 8px gap, and a sticky 56px header with a sidebar toggle at the left and tool buttons at the right.",
+  "tags": [
+    "app shell",
+    "sidebar",
+    "navigation"
+  ],
+  "useWhen": [
+    "The frame around every signed-in product page"
+  ],
+  "avoidWhen": [
+    "Marketing pages, where kit/marketing-shell fits better",
+    "Dashboards needing the dashboardblocks sidebar, where app-interface/app-shell-01 fits better"
+  ],
+  "shadcn": [
+    "avatar",
+    "sheet"
+  ],
+  "composes": [
+    "kit/page-header",
+    "kit/section",
+    "kit/list-row",
+    "kit/badge-status",
+    "kit/tactile-button"
+  ]
+}

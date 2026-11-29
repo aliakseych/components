@@ -1,0 +1,21 @@
+{
+  "dependencies": [],
+  "source": "practicesat anatomy, generalised",
+  "status": "experimental",
+  "name": "Kit: Loading state",
+  "summary": "Skeletons shaped like a kit list or card so the page does not jump when data arrives.",
+  "tags": [
+    "loading",
+    "list",
+    "cards"
+  ],
+  "useWhen": [
+    "Data is fetching for a list or card grid"
+  ],
+  "avoidWhen": [
+    "A single button action, where a spinner fits better"
+  ],
+  "shadcn": [
+    "skeleton"
+  ]
+}
