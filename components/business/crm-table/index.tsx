@@ -216,7 +216,7 @@ export function CrmTable({
                       <span className="flex items-center gap-2 whitespace-nowrap">
                         <span
                           aria-hidden="true"
-                          className="flex size-6 items-center justify-center rounded-full bg-muted text-[10px] font-medium"
+                          className="flex size-6 items-center justify-center rounded-full bg-muted text-xs font-medium"
                         >
                           {initials(deal.owner)}
                         </span>

@@ -182,7 +182,7 @@ export function IssueSplitView({
                         >
                           <Icon aria-hidden="true" className={cn("size-4", priority.tone)} />
                           <span className="min-w-0">
-                            <span className="block font-mono text-[11px] text-muted-foreground">{issue.id}</span>
+                            <span className="block font-mono text-xs text-muted-foreground">{issue.id}</span>
                             <span className="block truncate">{issue.title}</span>
                             <span className="sr-only">{priority.label} priority</span>
                           </span>

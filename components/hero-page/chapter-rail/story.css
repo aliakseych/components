@@ -1,7 +1,8 @@
 /* Pinned scroll story: captions on the left, the animated element on the right. */
-.story-pin { position: relative; height: 100svh; overflow: hidden; }
+.story-track { position: relative; }
+.story-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 /* The pin tucks under the section title so the first caption follows it closely. */
-.story-pin { margin-top: calc(11.5rem - 50svh); }
+.story-track { margin-top: calc(11.5rem - 50svh); }
 .story-frame {
   position: relative; height: 100%; padding-top: 4rem;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 2rem;
@@ -29,7 +30,7 @@
   .story-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 1rem; padding-block: 4.5rem 2.5rem; }
   .story-stage { order: -1; }
   .story-captions { height: 10.5rem; }
-  .story-pin { margin-top: -25svh; }
+  .story-track { margin-top: -25svh; }
   :is(.story-caption, .story-caption-static) h3 { font-size: 1.875rem; }
   :is(.story-caption, .story-caption-static) p { font-size: 1rem; }
   .story-sequence-row { grid-template-columns: minmax(0, 1fr); }

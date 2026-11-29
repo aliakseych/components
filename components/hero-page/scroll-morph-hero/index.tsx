@@ -253,7 +253,7 @@ export function ScrollMorphHero({
             {!reduced && (
               <p
                 aria-hidden="true"
-                className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[var(--scroll-morph-hero-muted)]"
+                className="flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[var(--scroll-morph-hero-muted)]"
               >
                 {hint}
                 <ArrowDown className="size-3" />

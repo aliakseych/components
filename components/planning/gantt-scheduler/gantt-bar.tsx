@@ -361,7 +361,7 @@ function GanttBar<TData = unknown>({
             aria-hidden
             data-slot="gantt-bar-milestone"
             className={cn(
-              "size-2.5 shrink-0 rotate-45 rounded-[2px] border border-(--gantt-event-color) bg-(--gantt-event-color)/80",
+              "size-2.5 shrink-0 rotate-45 rounded-xs border border-(--gantt-event-color) bg-(--gantt-event-color)/80",
               isSelected && "ring-ring/50 ring-2"
             )}
           />

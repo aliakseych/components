@@ -337,7 +337,7 @@ export const CalendarBody = ({
                   style={{ backgroundColor: feature.status.color }}
                 />
               ))}
-              <span className="ml-0.5 text-[10px] leading-none">
+              <span className="ml-0.5 text-xs leading-none">
                 {featuresForDay.length}
               </span>
             </div>

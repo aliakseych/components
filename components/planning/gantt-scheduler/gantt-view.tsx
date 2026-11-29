@@ -3774,7 +3774,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 {content ??
                   (plan.baseline.milestone ? (
                     // hollow diamond marking the node's planned instant
-                    <span className="size-2.5 rotate-45 rounded-[2px] border border-(--gantt-event-color)/60 bg-(--gantt-event-color)/15" />
+                    <span className="size-2.5 rotate-45 rounded-xs border border-(--gantt-event-color)/60 bg-(--gantt-event-color)/15" />
                   ) : (
                     // fainter than a per-event ghost: a whole-row context
                     // band must never compete with the bars on it
@@ -3835,7 +3835,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
               {content ??
                 (plan.baseline.milestone ? (
                   // hollow diamond marking the planned instant
-                  <span className="size-2 rotate-45 rounded-[2px] border border-(--gantt-event-color)/60 bg-(--gantt-event-color)/15" />
+                  <span className="size-2 rotate-45 rounded-xs border border-(--gantt-event-color)/60 bg-(--gantt-event-color)/15" />
                 ) : (
                   // block child (not inset-0) so the px-px padding holds and
                   // the outline lands exactly on the bar's own box
@@ -4058,7 +4058,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
             {ghost.milestone && (
               <span
                 className={cn(
-                  "size-2.5 rotate-45 rounded-[2px] border border-dashed",
+                  "size-2.5 rotate-45 rounded-xs border border-dashed",
                   ghost.valid
                     ? "border-(--gantt-event-color)/70 bg-(--gantt-event-color)/10"
                     : "border-destructive bg-destructive/10"
@@ -4127,7 +4127,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 arrow reads the same weight as the ones above and below. */}
             <span
               aria-hidden
-              className="bg-foreground absolute start-0 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1px]"
+              className="bg-foreground absolute start-0 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-xs"
             />
           </span>
         </div>
@@ -4218,7 +4218,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 <span
                   aria-hidden
                   className={cn(
-                    "bg-foreground absolute start-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px]",
+                    "bg-foreground absolute start-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-xs",
                     rowIndex === 0 ? "-top-1" : "-bottom-1"
                   )}
                 />

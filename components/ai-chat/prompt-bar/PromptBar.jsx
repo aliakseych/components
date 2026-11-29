@@ -107,10 +107,10 @@ export default function PromptBar({
   onAttach,
   onDictate,
   labels = DEFAULT_LABELS,
-  background = '#27272a',
-  color = '#f5f5f5',
-  menuBackground = '#323236',
-  sparkColor = '#b39dff',
+  background = '#27272a', /* allow-color: default dark-surface colors for the prompt bar props */
+  color = '#f5f5f5', /* allow-color: default dark-surface colors for the prompt bar props */
+  menuBackground = '#323236', /* allow-color: default dark-surface colors for the prompt bar props */
+  sparkColor = '#b39dff', /* allow-color: default dark-surface colors for the prompt bar props */
   sparkBoost = 1,
   width = 400,
   radius = 16,

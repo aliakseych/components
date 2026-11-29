@@ -218,7 +218,7 @@ export const MiniCalendarDay = ({
     >
       <span
         className={cn(
-          "font-medium text-[10px] text-muted-foreground",
+          "font-medium text-xs text-muted-foreground",
           isSelected && "text-primary-foreground/70"
         )}
       >

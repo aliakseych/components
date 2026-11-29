@@ -68,9 +68,9 @@ export const PromptBar = PromptBarRaw as unknown as ComponentType<PromptBarProps
 /** The dark glass styling used in the original app. Spread it onto `PromptBar`. */
 export const midnightPreset = {
   className: "prompt-bar--midnight",
-  background: "rgba(22, 24, 33, 0.82)",
-  color: "#eef1f8",
-  sparkColor: "#7fb2ff",
+  background: "rgba(22, 24, 33, 0.82)", /* allow-color: demo prop values for the prompt bar palette */
+  color: "#eef1f8", /* allow-color: demo prop values for the prompt bar palette */
+  sparkColor: "#7fb2ff", /* allow-color: demo prop values for the prompt bar palette */
   width: 720,
   radius: 18,
   maxRows: 6,

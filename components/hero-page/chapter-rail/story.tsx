@@ -1,12 +1,9 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useScroll } from 'motion/react';
 import { cn } from '@/lib/utils';
 import './story.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export type StoryStep = { id: string; title: string; text: string };
 
@@ -110,9 +107,12 @@ export function ScrollStory({ title, lead, steps, stage, still, pinScreens = 9, 
 }
 
 function PinnedStory({ steps, stage, pinScreens, scrub }: Pick<ScrollStoryProps, 'steps' | 'stage'> & { pinScreens: number; scrub: number }) {
+  const trackRef = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
+  const snapTimer = useRef(0);
   const captions = useRef<HTMLOListElement>(null);
   const [run, setRun] = useState<StoryRun | null>(null);
+  const { scrollYProgress: progress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
 
   useEffect(() => {
     const pinEl = pin.current;
@@ -157,39 +157,67 @@ function PinnedStory({ steps, stage, pinScreens, scrub }: Pick<ScrollStoryProps,
           opacity = into;
           offset = 8 * (1 - into);
         }
-        gsap.set(element, { opacity, y: offset, filter: opacity > 0 && opacity < 1 ? `blur(${(6 * (1 - opacity)).toFixed(2)}px)` : 'none' });
+        element.style.opacity = String(opacity);
+        element.style.transform = `translateY(${offset}px)`;
+        element.style.filter = opacity > 0 && opacity < 1 ? `blur(${(6 * (1 - opacity)).toFixed(2)}px)` : 'none';
       });
     };
 
-    const context = gsap.context(() => {
-      const driver = { t: 0 };
-      const timeline = gsap.timeline();
-      timeline.to(driver, { t: total, duration: total, ease: 'none', onUpdate: () => render(driver.t) }, 0);
-      timeline.addLabel('start', 0);
-      run.labels.forEach((at, index) => timeline.addLabel(`step-${index}`, at));
-      timeline.addLabel('end', total);
-      render(0);
-      ScrollTrigger.create({
-        trigger: pinEl,
-        start: 'top top',
-        end: () => `+=${window.innerHeight * pinScreens}`,
-        pin: true,
-        scrub,
-        animation: timeline,
-        invalidateOnRefresh: true,
-        snap: { snapTo: 'labelsDirectional', delay: 0.15, duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' },
-      });
-      const onRefresh = () => {
-        run.remeasure();
-        render(driver.t);
-      };
-      ScrollTrigger.addEventListener('refresh', onRefresh);
-      return () => ScrollTrigger.removeEventListener('refresh', onRefresh);
-    }, pinEl);
-    return () => context.revert();
-  }, [run, pinScreens, scrub]);
+    // Scroll progress through the track drives the timeline; a frame loop eases toward it (scrub seconds).
+    let target = 0;
+    let current = 0;
+    let frame = 0;
+    let last = 0;
+    const draw = () => render(current * total);
+    const tick = (now: number) => {
+      const dt = last ? (now - last) / 1000 : 0;
+      last = now;
+      const k = scrub > 0 ? 1 - Math.exp(-dt / scrub) : 1;
+      current += (target - current) * k;
+      if (Math.abs(target - current) < 0.0002) current = target;
+      draw();
+      if (current !== target) frame = requestAnimationFrame(tick);
+      else {
+        frame = 0;
+        last = 0;
+      }
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const stop = progress.on('change', (value) => {
+      target = clamp01(value);
+      wake();
+      // Snap: once scrolling rests, settle on the nearest step label.
+      window.clearTimeout(snapTimer.current);
+      snapTimer.current = window.setTimeout(() => {
+        const track = trackRef.current;
+        if (!track || target <= 0 || target >= 1) return;
+        const stops = [0, ...run.labels.map((at) => at / total), 1];
+        const nearest = stops.reduce((best, at) => (Math.abs(at - target) < Math.abs(best - target) ? at : best));
+        const rect = track.getBoundingClientRect();
+        const distance = rect.height - window.innerHeight;
+        window.scrollTo({ top: window.scrollY + rect.top + nearest * distance, behavior: 'smooth' });
+      }, 150);
+    });
+    const onResize = () => {
+      run.remeasure();
+      draw();
+    };
+    window.addEventListener('resize', onResize);
+    target = clamp01(progress.get());
+    current = target;
+    draw();
+    return () => {
+      stop();
+      window.clearTimeout(snapTimer.current);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [run, progress, scrub]);
 
   return (
+    <div ref={trackRef} className="story-track" style={{ height: `${(pinScreens + 1) * 100}svh` }}>
     <div ref={pin} className="story-pin">
       <div className="story-frame mx-auto max-w-6xl px-4 sm:px-6">
         <ol ref={captions} className="story-captions">
@@ -205,6 +233,7 @@ function PinnedStory({ steps, stage, pinScreens, scrub }: Pick<ScrollStoryProps,
           {stage({ onRun: setRun })}
         </div>
       </div>
+    </div>
     </div>
   );
 }

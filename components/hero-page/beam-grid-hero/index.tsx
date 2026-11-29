@@ -121,7 +121,7 @@ function Terminal({ command, output, animated }: { command: string; output: stri
   }, [animated, done, output.length, cycle]);
 
   return (
-    <div className="font-mono text-[13px] leading-6 sm:text-sm">
+    <div className="font-mono text-sm leading-6 sm:text-sm">
       <p className="break-all">
         <span className="select-none text-muted-foreground">$ </span>
         <span aria-label={command}>{value}</span>
@@ -348,7 +348,7 @@ export function BeamGridHero({
     "--beam-grid-hero-success": colors?.success ?? "var(--chart-4)",
     ...style,
   } as CSSProperties;
-  const mask = "radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 100%)";
+  const mask = "radial-gradient(ellipse 70% 65% at 50% 40%, #000 25%, transparent 100%)"; /* allow-color: mask alpha only */
   const line = "color-mix(in oklch, var(--foreground) 11%, transparent)";
 
   return (

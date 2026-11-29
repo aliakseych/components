@@ -365,7 +365,7 @@ export function ProductRail({
       <style>{CSS}</style>
 
       <header className="px-6 text-center md:px-12">
-        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">{eyebrow}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">{eyebrow}</p>
         <h2
           id={headingId}
           className="mx-auto mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-5xl"
@@ -384,8 +384,8 @@ export function ProductRail({
         {/* Chrome rail, full width, with a blurred shadow beneath and brackets at both ends. */}
         <div aria-hidden="true" className="absolute inset-x-0 top-3 h-3 blur-md" style={{ background: "var(--pr-shadow)", opacity: 0.3 }} />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-3" style={{ background: RAIL_GRADIENT }} />
-        <span aria-hidden="true" className="absolute left-0 top-[-8px] h-7 w-4 rounded-[3px]" style={{ background: RAIL_GRADIENT }} />
-        <span aria-hidden="true" className="absolute right-0 top-[-8px] h-7 w-4 rounded-[3px]" style={{ background: RAIL_GRADIENT }} />
+        <span aria-hidden="true" className="absolute left-0 top-[-8px] h-7 w-4 rounded-sm" style={{ background: RAIL_GRADIENT }} />
+        <span aria-hidden="true" className="absolute right-0 top-[-8px] h-7 w-4 rounded-sm" style={{ background: RAIL_GRADIENT }} />
 
         <ul aria-label="Garments on the rail" className="absolute inset-0 m-0 list-none p-0">
           {items.map((item, index) => {
@@ -410,7 +410,7 @@ export function ProductRail({
                 <div className="pr-sway absolute inset-0" style={{ animationDelay: `${swayDelay}s` }}>
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 w-[var(--gw)] rounded-[50%] blur-[3px]"
+                    className="absolute left-0 w-[var(--gw)] [border-radius:50%] blur-[3px]"
                     style={{
                       top: `calc(${GARMENT_TOP}px + var(--gh) - 6px)`,
                       height: 18,
@@ -465,7 +465,7 @@ export function ProductRail({
                   >
                     <span className="h-[14px] w-px" style={{ background: "color-mix(in oklab, var(--foreground) 55%, transparent)" }} />
                     <span
-                      className="rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold leading-none tabular-nums shadow-sm"
+                      className="rounded-sm px-1.5 py-0.5 text-xs font-semibold leading-none tabular-nums shadow-sm"
                       style={{ background: "var(--pr-tag)", color: "black" }}
                     >
                       {item.price}

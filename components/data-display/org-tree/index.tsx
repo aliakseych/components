@@ -67,12 +67,12 @@ export function OrgTree({
               <TreeItemLabel className="gap-2 py-1">
                 <Avatar className="size-6 shrink-0">
                   {data.avatar ? <AvatarImage src={data.avatar} alt={data.name} /> : null}
-                  <AvatarFallback className="text-[9px]">{initialsOf(data.name)}</AvatarFallback>
+                  <AvatarFallback className="text-xs">{initialsOf(data.name)}</AvatarFallback>
                 </Avatar>
                 <span className="flex flex-col items-start">
                   <span className="text-sm leading-tight">{data.name}</span>
                   {data.role ? (
-                    <span className="text-[10px] leading-tight text-muted-foreground">{data.role}</span>
+                    <span className="text-xs leading-tight text-muted-foreground">{data.role}</span>
                   ) : null}
                 </span>
               </TreeItemLabel>

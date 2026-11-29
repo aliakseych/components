@@ -340,7 +340,7 @@ export function PillNavbar({
           if (next && !pill.current?.contains(next)) closeAll();
         }}
         className={cn(
-          "relative flex h-14 max-w-full items-center rounded-[30px] border bg-background pl-6 pr-2 text-foreground motion-reduce:transition-none max-[600px]:pl-[18px]",
+          "relative flex h-14 max-w-full items-center rounded-full border bg-background pl-6 pr-2 text-foreground motion-reduce:transition-none max-[600px]:pl-[18px]",
           "[transition:box-shadow_.4s,width_.45s_cubic-bezier(.51,.03,.48,.96)]",
           min ? "shadow-[0_16px_40px_rgb(0_0_0/0.16)]" : "shadow-[0_2px_6px_rgb(0_0_0/0.05)]",
         )}
@@ -408,7 +408,7 @@ export function PillNavbar({
                     role="menuitem"
                     href={m.href}
                     onClick={closeAll}
-                    className="flex items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-[13.5px] outline-none transition-colors hover:bg-accent focus-visible:bg-accent"
+                    className="flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm outline-none transition-colors hover:bg-accent focus-visible:bg-accent"
                   >
                     {MIcon && <MIcon className="size-4 text-muted-foreground" />}
                     {m.label}
@@ -496,7 +496,7 @@ export function PillNavbar({
           className={cn(
             compact
               ? cn(
-                  "absolute inset-x-0 top-[calc(100%+6px)] z-10 flex max-h-[70vh] flex-col overflow-y-auto rounded-[18px] border bg-popover p-2 text-popover-foreground shadow-[0_24px_64px_rgb(0_0_0/0.16),0_4px_12px_rgb(0_0_0/0.06)] motion-reduce:transition-none",
+                  "absolute inset-x-0 top-[calc(100%+6px)] z-10 flex max-h-[70vh] flex-col overflow-y-auto rounded-xl border bg-popover p-2 text-popover-foreground shadow-[0_24px_64px_rgb(0_0_0/0.16),0_4px_12px_rgb(0_0_0/0.06)] motion-reduce:transition-none",
                   expanded ? FADE_IN : FADE_OUT,
                 )
               : cn(
@@ -576,7 +576,7 @@ export function PillNavbar({
                     compact
                       ? cn("flex-col gap-1 px-1 pb-2", isOpen ? "flex" : "hidden")
                       : cn(
-                          "absolute top-[calc(100%+6px)] z-10 flex gap-1 rounded-[14px] border bg-popover px-2.5 pb-3 pt-3.5 text-popover-foreground shadow-[0_24px_64px_-8px_rgb(0_0_0/0.18),0_4px_12px_rgb(0_0_0/0.06)] motion-reduce:transition-none",
+                          "absolute top-[calc(100%+6px)] z-10 flex gap-1 rounded-lg border bg-popover px-2.5 pb-3 pt-3.5 text-popover-foreground shadow-[0_24px_64px_-8px_rgb(0_0_0/0.18),0_4px_12px_rgb(0_0_0/0.06)] motion-reduce:transition-none",
                           "before:absolute before:inset-x-0 before:-top-3 before:h-3",
                           item.align === "center" ? "left-1/2 -translate-x-1/2" : "-left-2",
                           isOpen ? FADE_IN : cn("pointer-events-none", FADE_OUT),
@@ -593,7 +593,7 @@ export function PillNavbar({
                             key={link.href + link.label}
                             href={link.href}
                             onClick={closeAll}
-                            className="flex items-center gap-3 rounded-[9px] px-2.5 py-2 outline-none transition-colors duration-150 hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+                            className="flex items-center gap-3 rounded-sm px-2.5 py-2 outline-none transition-colors duration-150 hover:bg-accent focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                           >
                             {LIcon && (
                               <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-muted text-primary">
@@ -655,7 +655,7 @@ export function PillNavbar({
                   goTo(s);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-[7px] px-2.5 py-1.5 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                  "flex items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
                   k === current ? "bg-primary/10 text-primary" : "hover:bg-accent",
                 )}
               >
@@ -672,7 +672,7 @@ export function PillNavbar({
           {tools.map((t) => {
             const TIcon = t.icon;
             const cls =
-              "relative grid size-[38px] place-items-center rounded-[10px] text-foreground outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring after:pointer-events-none after:absolute after:right-0 after:top-[calc(100%+4px)] after:whitespace-nowrap after:rounded-[10px] after:border after:bg-popover after:px-[11px] after:py-[9px] after:text-[13px] after:font-medium after:leading-none after:text-popover-foreground after:opacity-0 after:shadow-[0_10px_26px_rgb(0_0_0/0.14)] after:transition-opacity after:content-[attr(data-tip)] hover:after:opacity-100 focus-visible:after:opacity-100";
+              "relative grid size-[38px] place-items-center rounded-md text-foreground outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring after:pointer-events-none after:absolute after:right-0 after:top-[calc(100%+4px)] after:whitespace-nowrap after:rounded-md after:border after:bg-popover after:px-[11px] after:py-[9px] after:text-sm after:font-medium after:leading-none after:text-popover-foreground after:opacity-0 after:shadow-[0_10px_26px_rgb(0_0_0/0.14)] after:transition-opacity after:content-[attr(data-tip)] hover:after:opacity-100 focus-visible:after:opacity-100";
             return t.href ? (
               <a key={t.label} href={t.href} aria-label={t.label} data-tip={t.label} className={cls}>
                 <TIcon className="size-5" />

@@ -139,12 +139,12 @@ export function DisplayCards({ cards, colors, className, style, ...props }: Disp
                   <>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                      className="pointer-events-none absolute inset-0 [border-radius:inherit]"
                       style={{ background: "linear-gradient(to right, transparent 25%, var(--background))" }}
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-[inherit] backdrop-grayscale transition-opacity duration-700 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
+                      className="pointer-events-none absolute inset-0 [border-radius:inherit] backdrop-grayscale transition-opacity duration-700 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
                     />
                   </>
                 )}

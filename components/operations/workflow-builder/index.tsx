@@ -170,7 +170,7 @@ export function WorkflowBuilder({
                       <Icon aria-hidden="true" className="size-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      <span className="block text-xs font-medium uppercase tracking-wide text-muted-foreground">
                         {meta.label}
                       </span>
                       <span className="block truncate text-sm font-medium">

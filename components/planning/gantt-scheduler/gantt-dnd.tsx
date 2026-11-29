@@ -319,7 +319,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
       barEl.style.width = `${barWidth}px`
       barEl.style.height = "100%"
       const diamond = document.createElement("span")
-      diamond.className = "rotate-45 rounded-[2px] shadow-lg"
+      diamond.className = "rotate-45 rounded-xs shadow-lg"
       diamond.style.width = "10px"
       diamond.style.height = "10px"
       diamond.style.background = `color-mix(in oklab, ${color} 80%, var(--color-background))`
@@ -420,7 +420,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
     const chipArrow = document.createElement("span")
     chipArrow.setAttribute("aria-hidden", "true")
     chipArrow.className =
-      "bg-foreground absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px]"
+      "bg-foreground absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-xs"
     chip.appendChild(chipArrow)
     resizeOverlay.appendChild(chip)
     document.body.appendChild(resizeOverlay)

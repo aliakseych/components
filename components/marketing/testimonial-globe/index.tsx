@@ -398,7 +398,7 @@ export function TestimonialImageWheel({
                       className="flex size-full items-center justify-center rounded-full bg-background p-[2px] transition-transform duration-150 group-hover:scale-110"
                       style={{ borderWidth: 2, borderStyle: "solid", borderColor: color }}
                     >
-                      <span className="flex size-full items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-foreground">
+                      <span className="flex size-full items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
                         {review.initials}
                       </span>
                     </span>

@@ -209,7 +209,7 @@ void main() {
 `;
 
 const toRgba = value => {
-  const hex = String(value || '#ffffff').replace('#', '');
+  const hex = String(value || '#ffffff').replace('#', ''); /* allow-color: canvas pixel colors */
   const full = hex.length <= 4 ? hex.split('').map(char => char + char).join('') : hex;
   const channel = index => parseInt(full.slice(index, index + 2), 16) / 255;
   return [channel(0), channel(2), channel(4), full.length >= 8 ? channel(6) : 1];
@@ -310,8 +310,8 @@ export default function HalftoneMark({
   className,
   style,
   label = '',
-  colors = ['#11206a', '#1f3ba2', '#2f63e7', '#6bd7ff', '#ffe679', '#ff991e', '#ff4c00'],
-  base = '#000000',
+  colors = ['#11206a', '#1f3ba2', '#2f63e7', '#6bd7ff', '#ffe679', '#ff991e', '#ff4c00'], /* allow-color: canvas pixel colors */
+  base = '#000000', /* allow-color: canvas pixel colors */
   innerGlow = 0.5,
   outerGlow = 0,
   contour = 0.5,

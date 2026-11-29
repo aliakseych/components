@@ -19,7 +19,6 @@
     "@radix-ui/react-use-controllable-state",
     "@shikijs/transformers",
     "lucide-react",
-    "react-icons",
     "shiki"
   ],
   "shadcn": [

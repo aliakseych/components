@@ -55,10 +55,10 @@ function Blob() {
       className="aspect-[3/2] w-full blur-[6px] dark:brightness-[0.55]"
       style={{
         backgroundImage: [
-          "radial-gradient(closest-side at 28% 62%, white 40%, rgb(255 255 255 / 0))",
-          "radial-gradient(closest-side at 50% 40%, white 45%, rgb(255 255 255 / 0))",
-          "radial-gradient(closest-side at 72% 62%, white 40%, rgb(255 255 255 / 0))",
-          "radial-gradient(closest-side at 50% 70%, white 50%, rgb(255 255 255 / 0))",
+          "radial-gradient(closest-side at 28% 62%, white 40%, transparent)",
+          "radial-gradient(closest-side at 50% 40%, white 45%, transparent)",
+          "radial-gradient(closest-side at 72% 62%, white 40%, transparent)",
+          "radial-gradient(closest-side at 50% 70%, white 50%, transparent)",
         ].join(","),
       }}
     />

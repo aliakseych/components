@@ -254,16 +254,16 @@ export function DitheredFooter({
         <div
           className="absolute inset-0"
           style={{
-            maskImage: `radial-gradient(circle ${SPOT_RADIUS}px at var(--mx, 50%) var(--my, 50%), #000 35%, rgb(0 0 0 / var(--out, 1)) 100%)`,
-            WebkitMaskImage: `radial-gradient(circle ${SPOT_RADIUS}px at var(--mx, 50%) var(--my, 50%), #000 35%, rgb(0 0 0 / var(--out, 1)) 100%)`,
+            maskImage: `radial-gradient(circle ${SPOT_RADIUS}px at var(--mx, 50%) var(--my, 50%), #000 35%, rgb(0 0 0 / var(--out, 1)) 100%)`, /* allow-color: mask alpha only */
+            WebkitMaskImage: `radial-gradient(circle ${SPOT_RADIUS}px at var(--mx, 50%) var(--my, 50%), #000 35%, rgb(0 0 0 / var(--out, 1)) 100%)`, /* allow-color: mask alpha only */
           }}
         >
           <div
             className="dithered-field absolute inset-y-0 left-0 bg-[var(--band-accent)]"
             style={{
               width: `calc(100% + ${DRIFT_PX}px)`,
-              maskImage: "radial-gradient(circle, #000 0.9px, transparent 1.3px)",
-              WebkitMaskImage: "radial-gradient(circle, #000 0.9px, transparent 1.3px)",
+              maskImage: "radial-gradient(circle, #000 0.9px, transparent 1.3px)", /* allow-color: mask alpha only */
+              WebkitMaskImage: "radial-gradient(circle, #000 0.9px, transparent 1.3px)", /* allow-color: mask alpha only */
               maskSize: "8px 8px",
               WebkitMaskSize: "8px 8px",
             }}

@@ -93,9 +93,9 @@ const defaultItems: BentoItem[] = [
 ];
 
 const ringMask: CSSProperties = {
-  WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+  WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", /* allow-color: mask alpha only */
   WebkitMaskComposite: "xor",
-  mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
+  mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)", /* allow-color: mask alpha only */
 };
 
 function BeamRing({ color }: { color: string }) {
@@ -108,7 +108,7 @@ function BeamRing({ color }: { color: string }) {
   return (
     <motion.span
       aria-hidden
-      className="pointer-events-none absolute inset-0 rounded-[inherit] p-px"
+      className="pointer-events-none absolute inset-0 [border-radius:inherit] p-px"
       style={{ ...ringMask, background }}
     />
   );
@@ -160,7 +160,7 @@ function BentoCard({
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 [border-radius:inherit] p-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             style={{
               ...ringMask,
               background:

@@ -117,7 +117,7 @@ export function WaveSpinner({
           ) : (
             <span
               key={key}
-              className="wave-spinner-cell rounded-[2px]"
+              className="wave-spinner-cell rounded-xs"
               style={{ animationDelay: `${delay * step}s` }}
             />
           ),

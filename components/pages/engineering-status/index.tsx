@@ -227,7 +227,7 @@ function Pill({
   return (
     <span
       className={cn(
-        "inline-flex h-4 w-fit items-center gap-1 rounded-full border px-1.5 text-[10px] font-medium whitespace-nowrap [&_svg]:shrink-0",
+        "inline-flex h-4 w-fit items-center gap-1 rounded-full border px-1.5 text-xs font-medium whitespace-nowrap [&_svg]:shrink-0",
         TONE_TINT[tone],
         TONE_BORDER[tone],
         className,
@@ -259,7 +259,7 @@ function LivePulse({ tone, label, pulsing = true }: { tone: Tone; label: string;
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+    <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
       {children}
     </p>
   );
@@ -410,7 +410,7 @@ function ServiceRow({ service }: { service: StatusService }) {
               role="img"
               aria-label={`${date}: ${detail}`}
               title={`${date}: ${detail}`}
-              className={cn("min-w-0 flex-1 rounded-[2px]", DAY_BG[day.status])}
+              className={cn("min-w-0 flex-1 rounded-sm", DAY_BG[day.status])}
             />
           );
         })}

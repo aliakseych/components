@@ -269,7 +269,7 @@ export function HalftoneFooter({
       octx.font = `800 ${size}px ${FONT}`;
       octx.textAlign = "center";
       octx.textBaseline = "alphabetic";
-      octx.fillStyle = "rgb(0, 0, 0)";
+      octx.fillStyle = "rgb(0, 0, 0)"; /* allow-color: canvas pixel colors */
       octx.fillText(word, width / 2, canvasH + cap * 0.2);
       const data = octx.getImageData(0, 0, width, canvasH).data;
 

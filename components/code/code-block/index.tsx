@@ -22,7 +22,7 @@ import {
   useEffect,
   useState,
 } from "react";
-import type { IconType } from "react-icons";
+import type { BrandIcon } from "./brand-icons";
 import {
   SiAstro,
   SiBiome,
@@ -92,7 +92,7 @@ import {
   SiVite,
   SiVuedotjs,
   SiWebassembly,
-} from "react-icons/si";
+} from "./brand-icons";
 import {
   type BundledLanguage,
   type CodeOptionsMultipleThemes,
@@ -194,7 +194,7 @@ const lineNumberClassNames = cn(
   "[&_.line]:before:[counter-increment:line]",
   "[&_.line]:before:w-4",
   "[&_.line]:before:mr-4",
-  "[&_.line]:before:text-[13px]",
+  "[&_.line]:before:text-sm",
   "[&_.line]:before:text-right",
   "[&_.line]:before:text-muted-foreground/50",
   "[&_.line]:before:font-mono",
@@ -381,7 +381,7 @@ export const CodeBlockFiles = ({
 };
 
 export type CodeBlockFilenameProps = HTMLAttributes<HTMLDivElement> & {
-  icon?: IconType;
+  icon?: BrandIcon;
   value?: string;
 };
 

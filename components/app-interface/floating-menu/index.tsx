@@ -88,7 +88,7 @@ export function FloatingMenu({
       <div
         ref={pillRef}
         className={cn(
-          "pointer-events-auto flex flex-col-reverse overflow-hidden rounded-[24px] bg-[var(--floating-menu-surface)] text-[var(--floating-menu-text)] shadow-lg transition-[width,box-shadow] duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+          "pointer-events-auto flex flex-col-reverse overflow-hidden rounded-2xl bg-[var(--floating-menu-surface)] text-[var(--floating-menu-text)] shadow-lg transition-[width,box-shadow] duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
           open ? "w-72 shadow-2xl" : "w-44",
         )}
       >

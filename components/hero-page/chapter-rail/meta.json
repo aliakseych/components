@@ -22,7 +22,7 @@
     "Pinned scrolling would fight a nested scroll container"
   ],
   "dependencies": [
-    "gsap"
+    "motion"
   ],
   "source": "https://github.com/Meerzus/cloudlet (apps/site chapters, Life of a notification)",
   "status": "experimental"

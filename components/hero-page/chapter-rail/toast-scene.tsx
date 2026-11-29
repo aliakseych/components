@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { gsap } from 'gsap';
 import { Puppet } from './puppet';
 import { Puppeteer } from './puppeteer';
 import { LIFE_CAMERA, LIFE_DRIFT, LIFE_STATES, LIFE_STEPS } from './life-data';
@@ -85,19 +84,13 @@ export function ToastStage({ onRun }: StoryStageProps) {
       const drift = clamp01((t - script.duration) / LIFE_DRIFT);
       const rise = smooth(drift);
       const lift = -rise * view.height * 0.42;
-      gsap.set(cameraEl, {
-        y: -(h * scale) / 2 + lift,
-        scale: scale * (1 - 0.12 * rise),
-        opacity: 1 - smooth(drift / 0.55),
-        filter: drift > 0 ? `blur(${(12 * smooth(drift / 0.7)).toFixed(2)}px)` : 'none',
-      });
+      cameraEl.style.transform = `translateY(${-(h * scale) / 2 + lift}px) scale(${scale * (1 - 0.12 * rise)})`;
+      cameraEl.style.opacity = String(1 - smooth(drift / 0.55));
+      cameraEl.style.filter = drift > 0 ? `blur(${(12 * smooth(drift / 0.7)).toFixed(2)}px)` : 'none';
       const cloudIn = smooth((drift - 0.1) / 0.35);
       const cloudOut = smooth((drift - 0.6) / 0.4);
-      gsap.set(cloudEl, {
-        y: lift * 1.25 - view.height * 0.04,
-        scale: lerp(0.55, 1.15, rise),
-        opacity: cloudIn * (1 - cloudOut),
-      });
+      cloudEl.style.transform = `translateY(${lift * 1.25 - view.height * 0.04}px) scale(${lerp(0.55, 1.15, rise)})`;
+      cloudEl.style.opacity = String(cloudIn * (1 - cloudOut));
       // The last caption leaves with the cloud.
       return smooth((drift - 0.6) / 0.4);
     };
