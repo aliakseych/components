@@ -22,5 +22,6 @@
   ],
   "shadcn": [],
   "source": "yairatour",
-  "status": "stable"
+  "status": "stable",
+  "brandCopy": true
 }

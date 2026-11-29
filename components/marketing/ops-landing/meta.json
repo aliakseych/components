@@ -24,5 +24,6 @@
     "marketing/night-cta"
   ],
   "source": "moonin.ai (layout and motion reference)",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }

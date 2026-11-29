@@ -19,5 +19,6 @@
     { "id": "menu", "title": "Mobile menu", "path": "/?menu=1" }
   ],
   "source": "kolly.ai (layout, spacing, type and motion reference); copy, brand, school logos and imagery replaced with neutral placeholders",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }

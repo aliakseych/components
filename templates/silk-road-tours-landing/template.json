@@ -19,5 +19,6 @@
     { "id": "intro", "title": "Intro", "path": "/?intro=1" }
   ],
   "source": "Owner's own Uzbek tour-operator site; brand, logo, contacts, staff and legal documents replaced with neutral placeholders",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }

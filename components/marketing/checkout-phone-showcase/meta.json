@@ -13,5 +13,6 @@
   "dependencies": ["gsap"],
   "shadcn": [],
   "source": "own.uz (layout and motion reproduced, neutral brand)",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }

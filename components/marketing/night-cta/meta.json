@@ -11,5 +11,6 @@
   ],
   "dependencies": ["lucide-react"],
   "source": "moonin.ai (layout and motion reference)",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }

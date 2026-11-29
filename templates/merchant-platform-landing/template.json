@@ -19,5 +19,6 @@
     { "id": "consent", "title": "Consent banner", "path": "/?consent=1" }
   ],
   "source": "own.uz/en (layout, spacing and motion reference); brand, copy, logos and imagery replaced with neutral placeholders",
-  "status": "experimental"
+  "status": "experimental",
+  "brandCopy": true
 }
