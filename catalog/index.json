@@ -4190,21 +4190,21 @@
       "slug": "invest-app",
       "path": "templates/invest-app",
       "name": "Invest App",
-      "summary": "Mobile investing app: deal pools, deal and company pages, portfolio with payout schedules, top-up and invest drawers, onboarding chat and an AI assistant that answers with charts, deal cards and actions.",
+      "summary": "Mobile investing app on the kit: deal pools, deal, company and portfolio pages, payout schedules, top-up and invest drawers, onboarding chat and an AI assistant. Every screen has loading, empty and error states.",
       "kind": "app",
       "viewport": "mobile",
       "themes": [
         "light"
       ],
       "tags": [
-        "app shell",
+        "agent",
         "ai",
-        "chat",
-        "chart",
-        "onboarding",
+        "app shell",
         "auth",
+        "chart",
+        "chat",
         "insights",
-        "agent"
+        "onboarding"
       ],
       "useWhen": [
         "Starting a mobile-first fintech or investing product with a portfolio, a catalogue of offers and payouts",
@@ -4282,6 +4282,26 @@
           "id": "register",
           "title": "Sign up",
           "path": "/register"
+        },
+        {
+          "id": "deals-loading",
+          "title": "Deals, loading",
+          "path": "/deals?state=loading"
+        },
+        {
+          "id": "deals-error",
+          "title": "Deals, error",
+          "path": "/deals?state=error"
+        },
+        {
+          "id": "closed",
+          "title": "Closed deals",
+          "path": "/deals/closed"
+        },
+        {
+          "id": "offline",
+          "title": "Offline",
+          "path": "/offline"
         }
       ],
       "source": "A hackathon investor app; brand, logos and data replaced with neutral samples",
@@ -4290,11 +4310,15 @@
         "templates/invest-app/previews/account.mobile.light.png",
         "templates/invest-app/previews/agents.mobile.light.png",
         "templates/invest-app/previews/assistant.mobile.light.png",
+        "templates/invest-app/previews/closed.mobile.light.png",
         "templates/invest-app/previews/company.mobile.light.png",
         "templates/invest-app/previews/deal.mobile.light.png",
+        "templates/invest-app/previews/deals-error.mobile.light.png",
+        "templates/invest-app/previews/deals-loading.mobile.light.png",
         "templates/invest-app/previews/deals.mobile.light.png",
         "templates/invest-app/previews/home.mobile.light.png",
         "templates/invest-app/previews/login.mobile.light.png",
+        "templates/invest-app/previews/offline.mobile.light.png",
         "templates/invest-app/previews/onboarding.mobile.light.png",
         "templates/invest-app/previews/pool.mobile.light.png",
         "templates/invest-app/previews/portfolio.mobile.light.png",
@@ -4551,14 +4575,20 @@
       "source": "Layout and behaviour modelled on Telegram's open-source mobile clients; rewritten compactly in React with neutral sample data and no Telegram assets",
       "status": "experimental",
       "previews": [
+        "templates/telegram-app/previews/channel.mobile.dark.png",
+        "templates/telegram-app/previews/channel.mobile.light.png",
         "templates/telegram-app/previews/chat.mobile.dark.png",
         "templates/telegram-app/previews/chat.mobile.light.png",
         "templates/telegram-app/previews/chats.mobile.dark.png",
         "templates/telegram-app/previews/chats.mobile.light.png",
+        "templates/telegram-app/previews/empty-chat.mobile.dark.png",
+        "templates/telegram-app/previews/empty-chat.mobile.light.png",
         "templates/telegram-app/previews/folder.mobile.dark.png",
         "templates/telegram-app/previews/folder.mobile.light.png",
         "templates/telegram-app/previews/group.mobile.dark.png",
         "templates/telegram-app/previews/group.mobile.light.png",
+        "templates/telegram-app/previews/loading.mobile.dark.png",
+        "templates/telegram-app/previews/loading.mobile.light.png",
         "templates/telegram-app/previews/profile.mobile.dark.png",
         "templates/telegram-app/previews/profile.mobile.light.png",
         "templates/telegram-app/previews/settings.mobile.dark.png",
