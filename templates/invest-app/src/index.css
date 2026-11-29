@@ -18,6 +18,29 @@
 @custom-variant data-vertical (&:where([data-orientation="vertical"]));
 
 @theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-muted: var(--danger-muted);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-muted: var(--info-muted);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --color-background: var(--background);
   --color-lime: var(--lime);
   --color-lime-foreground: var(--lime-foreground);
@@ -55,16 +78,28 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 500ms;
+  --brand: oklch(0.623 0.214 259.815);
+  --brand-foreground: oklch(1 0 0);
+  --success: oklch(0.627 0.194 149.214);
+  --success-foreground: oklch(1 0 0);
+  --success-muted: oklch(0.962 0.044 156.743);
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.205 0 0);
+  --warning-muted: oklch(0.962 0.059 95.617);
+  --danger: oklch(0.577 0.245 27.325);
+  --danger-foreground: oklch(1 0 0);
+  --danger-muted: oklch(0.936 0.032 17.717);
+  --info: oklch(0.623 0.214 259.815);
+  --info-foreground: oklch(1 0 0);
+  --info-muted: oklch(0.932 0.032 255.585);
   --background: oklch(0.955 0.004 100);
   --foreground: oklch(0.27 0.012 20);
   --card: oklch(1 0 0);
@@ -103,6 +138,20 @@
 }
 
 .dark {
+  --brand: oklch(0.707 0.165 254.624);
+  --brand-foreground: oklch(0.145 0 0);
+  --success: oklch(0.723 0.219 149.579);
+  --success-foreground: oklch(0.145 0 0);
+  --success-muted: oklch(0.723 0.219 149.579 / 15%);
+  --warning: oklch(0.828 0.189 84.429);
+  --warning-foreground: oklch(0.145 0 0);
+  --warning-muted: oklch(0.828 0.189 84.429 / 15%);
+  --danger: oklch(0.704 0.191 22.216);
+  --danger-foreground: oklch(0.145 0 0);
+  --danger-muted: oklch(0.704 0.191 22.216 / 15%);
+  --info: oklch(0.707 0.165 254.624);
+  --info-foreground: oklch(0.145 0 0);
+  --info-muted: oklch(0.707 0.165 254.624 / 15%);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);

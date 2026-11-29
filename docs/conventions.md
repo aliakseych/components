@@ -30,14 +30,17 @@ Chat is split by who talks. `ai-chat` holds parts for talking to an assistant: c
 
 Everything follows the dashboardblocks look, except the prompt bar and hero page components, which keep their own.
 
+Product pages and kit blocks also follow [product-ui.md](product-ui.md). Components with `"brandCopy": true` in `meta.json` keep their own look and are exempt.
+
 - Fonts: Geist for text and Geist Mono for code and IDs, with tabular numbers for figures.
 - Surfaces: `bg-card`, `border`, `rounded-xl` and light shadows. Use `text-muted-foreground` for secondary text.
+- Tokens: colour, radius, type, motion and shadow tokens are defined in `gallery/styles.css` and documented in [tokens.md](tokens.md). Product components use them only: no hex/rgb values, no arbitrary radii (`rounded-[..]`) and no arbitrary text sizes (`text-[..]`). Accent is `brand`; status uses `success`/`warning`/`danger`/`info`. Marketing copies flagged `brandCopy` are exempt.
 - Colors: theme tokens from `gallery/styles.css` only. Chart series use `chart-1` to `chart-5`. Colors passed in as data are the exception.
 - Every number that has a graphic must drive that graphic.
 - Theming: a component with its own palette (glows, scenes, highlights, series) takes an optional `colors` prop, an object of named roles. Apply it on the root as CSS custom properties (`--<slug>-<role>`) with theme-token defaults, and read those vars inside. No hex literals.
 - Background: a component paints only its own surfaces. Page background, stage colour and page height belong to the demo wrapper or the app, never to the component root.
 
-An app using these components needs the same tokens, including `--chart-1` to `--chart-5`.
+An app using these components needs the same tokens, including `--chart-1` to `--chart-5` and the brand/status/radius/motion tokens in [tokens.md](tokens.md).
 
 ## Vendored source
 

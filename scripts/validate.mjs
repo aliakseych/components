@@ -16,7 +16,29 @@ const packageName = (specifier) =>
 
 const hasTodo = (value) => /\bTODO\b/.test(JSON.stringify(value));
 
-export function validateComponent(component) {
+const ICON_LIBS = /^(react-icons|@tabler\/icons|@heroicons|@phosphor-icons|@radix-ui\/react-icons|@fortawesome|@mui\/icons|iconoir|simple-icons|react-feather|feather-icons|@iconify|boxicons|remixicon|@remixicon|unicons|@untitled-ui|@hugeicons)/;
+const COLOR = /(?<![\w&])#[0-9a-fA-F]{8}\b|(?<![\w&])#[0-9a-fA-F]{6}\b|(?<![\w&])#[0-9a-fA-F]{3,4}\b(?![-\w])|\b(?:rgba?|hsla?)\(\s*(?!var\()/;
+
+/** Style findings for one source file as "file:line message" strings. */
+function lintSource(name, code) {
+  const findings = [];
+  code.split("\n").forEach((line, index) => {
+    const at = `${name}:${index + 1}`;
+    if (!line.includes("allow-color") && COLOR.test(line)) findings.push(`${at} color literal; use a theme token`);
+    if (/\brounded(?:-[a-z]{1,2})?-\[/.test(line)) findings.push(`${at} arbitrary rounded-[..]; use the radius scale`);
+    if (/\btext-\[\s*\d+(?:\.\d+)?px\s*\]/.test(line)) findings.push(`${at} arbitrary text-[Npx]; use the type scale`);
+  });
+  for (const [, specifier] of code.matchAll(IMPORT)) {
+    if (specifier === "gsap" || specifier.startsWith("gsap/") || specifier === "lenis" || specifier.startsWith("lenis/") || specifier === "@gsap/react") {
+      findings.push(`${name} imports ${specifier}; use motion/react`);
+    } else if (ICON_LIBS.test(specifier)) {
+      findings.push(`${name} imports icon library ${specifier}; use lucide-react`);
+    }
+  }
+  return findings;
+}
+
+export function validateComponent(component, warnings = []) {
   const errors = [];
   if (!(component.category in CATEGORIES)) {
     errors.push(`unknown category "${component.category}"; use one from categories.json`);
@@ -53,6 +75,17 @@ export function validateComponent(component) {
   }
   if (!STATUSES.includes(meta.status)) {
     errors.push(`meta.status must be one of: ${STATUSES.join(", ")}`);
+  }
+  if (meta.brandCopy !== undefined && typeof meta.brandCopy !== "boolean") errors.push("meta.brandCopy must be a boolean");
+  if (meta.strict !== undefined && typeof meta.strict !== "boolean") errors.push("meta.strict must be a boolean");
+  if (meta.status === "deprecated") {
+    if (typeof meta.replacedBy !== "string" || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(meta.replacedBy)) {
+      errors.push('deprecated components need meta.replacedBy: "category/slug"');
+    } else if (!listComponents().some((item) => item.id === meta.replacedBy)) {
+      errors.push(`meta.replacedBy names a missing component: ${meta.replacedBy}`);
+    }
+  } else if (meta.replacedBy !== undefined) {
+    errors.push("meta.replacedBy is only for deprecated components");
   }
   if (hasTodo(meta)) errors.push("meta.json still contains TODO");
   if (/\bTODO\b/.test(readFileSync(join(component.dir, "README.md"), "utf8"))) {
@@ -104,6 +137,14 @@ export function validateComponent(component) {
         if (!BUILT_IN.has(name) && !declared.has(name)) {
           errors.push(`undeclared dependency: ${name}`);
         }
+      }
+    }
+  }
+  if (meta.brandCopy !== true) {
+    const strict = component.category === "kit" || meta.strict === true;
+    for (const source of sources) {
+      for (const finding of lintSource(source.split("/").pop(), readFileSync(source, "utf8"))) {
+        (strict ? errors : warnings).push(finding);
       }
     }
   }
@@ -175,6 +216,7 @@ const target = process.argv[2];
 const templates = listTemplates().filter((item) => !target || item.id === target || item.slug === target);
 const selected = target && templates.length > 0 ? [] : selectComponents(target);
 let failed = false;
+let totalWarnings = 0;
 
 const slugs = listComponents().map((component) => component.slug);
 for (const slug of new Set(slugs.filter((value, index) => slugs.indexOf(value) !== index))) {
@@ -183,7 +225,9 @@ for (const slug of new Set(slugs.filter((value, index) => slugs.indexOf(value) !
 }
 
 for (const component of selected) {
-  const errors = validateComponent(component);
+  const warnings = [];
+  const errors = validateComponent(component, warnings);
+  totalWarnings += warnings.length;
   if (errors.length === 0) {
     console.log(`✓ ${component.id}`);
   } else {
@@ -191,6 +235,7 @@ for (const component of selected) {
     console.error(`✗ ${component.id}`);
     for (const error of errors) console.error(`  - ${error}`);
   }
+  for (const warning of warnings) console.warn(`  ⚠ ${component.id}: ${warning}`);
 }
 for (const template of templates) {
   const errors = validateTemplate(template);
@@ -214,4 +259,5 @@ if (!target) {
     }
   }
 }
+if (totalWarnings > 0) console.log(`${totalWarnings} style warning(s)`);
 if (failed) process.exit(1);

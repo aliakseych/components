@@ -1,6 +1,6 @@
 # Metadata schema
 
-Every component has a `meta.json`. All fields are required, except `shadcn`, `composes` and `install`.
+Every component has a `meta.json`. All fields are required, except `shadcn`, `composes`, `install`, `brandCopy`, `strict` and `replacedBy`.
 
 | Field | Type | Purpose |
 | --- | --- | --- |
@@ -15,6 +15,13 @@ Every component has a `meta.json`. All fields are required, except `shadcn`, `co
 | `install` | string | shadcn registry item name, such as `@dashboardblocks/kpi-01`; optional |
 | `source` | string | The app or place it came from |
 | `status` | string | `experimental`, `stable` or `deprecated` |
+| `brandCopy` | boolean | `true` for marketing copies that keep their own look; exempt from product rules and style lint; optional |
+| `strict` | boolean | `true` makes style lint findings errors for this component; always so for category `kit`; optional |
+| `replacedBy` | string | `category/slug` of the replacement; required when `status` is `deprecated` and must name an existing component |
+
+## Style lint
+
+Validation scans component source (not vendored trees `ui`, `dashboardblocks`, `icons`, `hooks`, `lib`) for: hex, `rgb()`, `hsl()` colour literals; arbitrary `rounded-[..]`; arbitrary `text-[Npx]`; imports of icon libraries other than `lucide-react`; imports of `gsap` or `lenis`. Findings are errors for category `kit` and for `"strict": true`, otherwise warnings that don't fail. `brandCopy` skips the lint. `currentColor`, `transparent` and lines containing `/* allow-color */` are allowed. See [product-ui.md](product-ui.md).
 
 ## `install`
 

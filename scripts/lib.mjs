@@ -22,7 +22,7 @@ export const files = (path, pattern) =>
     : [];
 
 /** Shared source trees that aren't library components. */
-export const VENDORED = new Set(["ui", "dashboardblocks", "icons"]);
+export const VENDORED = new Set(["ui", "dashboardblocks", "icons", "hooks", "lib"]);
 
 /** Lists every component as { id, category, slug, dir, demos }. */
 export function listComponents() {

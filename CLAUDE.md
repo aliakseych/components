@@ -26,4 +26,4 @@ Personal library of copy-in React, TypeScript and Tailwind components.
 
 ## Workflows
 
-Use the skills in `.claude/skills/`: `harvest-component`, `find-component`, `use-component` and `preview-component`.
+Use the skills in `.claude/skills/`: `harvest-component`, `find-component`, `use-component`, `preview-component` and `build-page`. Pages and screens follow [`docs/product-ui.md`](docs/product-ui.md).
